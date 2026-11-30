@@ -1,0 +1,30 @@
+.button {
+  /* 枠線を幅・高さの内側に含める */
+  box-sizing: border-box;
+  display: flex;
+  /* テキストを上下左右の中央に配置 */
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 73px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid;
+  border-radius: 5px;
+  /* 枠線の色はテキストと同じ色にする */
+  border-color: currentColor;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* 開催中: 背景サブカラー / 枠線・テキスト白 */
+.inProgress {
+  background-color: var(--color-sub);
+  color: #FFF;
+}
+
+/* 開催中以外: 背景は背景色 / 枠線・テキストはサブカラー */
+.notInProgress {
+  background-color: var(--color-background);
+  color: var(--color-sub);
+}
