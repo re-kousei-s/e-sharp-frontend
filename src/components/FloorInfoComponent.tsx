@@ -88,7 +88,7 @@ export default function FloorInfoComponent({
         <TitleComponent title={floorName} />
         <IconComponent
           src={isOpen ? image.arrowUp : image.arrowDown}
-          color="black"
+          color="title"
           size={24}
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? '閉じる' : '開く'}

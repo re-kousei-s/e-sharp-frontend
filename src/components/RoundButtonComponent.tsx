@@ -9,7 +9,7 @@ const SMALL_ICON_SIZE = 12
 // type ごとのアイコン画像と色 (円の色と大きさは CSS で指定)
 const VARIANTS = {
   inc: { src: image.add, color: 'white' },
-  dec: { src: image.remove, color: 'black' },
+  dec: { src: image.remove, color: 'title' },
 } as const
 
 type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> & {
