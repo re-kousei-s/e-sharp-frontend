@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { image } from '../assets/icons'
+import CounterComponent from '../components/CounterComponent'
 import EventListComponent from '../components/EventListComponent'
 import FooterMenuComponent from '../components/FooterMenuComponent'
 import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
@@ -21,6 +22,8 @@ export default function TestHPage() {
   // NameInputComponent の試し置き用の入力値
   const [eventName, setEventName] = useState('')
   const [floorName, setFloorName] = useState('')
+  // CounterComponent の試し置き用の値
+  const [count, setCount] = useState(0)
 
   return (
     <>
@@ -60,6 +63,7 @@ export default function TestHPage() {
           <RoundButtonComponent type="dec" aria-label="減らす" />
           <RoundButtonComponent type="inc" aria-label="増やす" />
         </div>
+        <CounterComponent value={count} onChange={setCount} />
         <EventListComponent inProgress title="開催中のイベント" buttonLabel="開催中" />
         <EventListComponent inProgress={false} title="イベント名〇〇〇〇〇〇〇〇〇〇" buttonLabel="終了" />
       </div>
