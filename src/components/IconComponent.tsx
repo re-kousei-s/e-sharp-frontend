@@ -2,11 +2,12 @@ import type { CSSProperties, MouseEventHandler } from 'react'
 import { ICON_COLORS, type IconColor } from './iconColors'
 import styles from './IconComponent.module.css'
 
-/** アイコンのサイズ (small: 24px / large: 39px) */
-export type IconSize = 'small' | 'large'
+/** アイコンのサイズ (small: 24px / medium: 29px / large: 39px) */
+export type IconSize = 'small' | 'medium' | 'large'
 
 const ICON_SIZES: Record<IconSize, number> = {
   small: 24,
+  medium: 29,
   large: 39,
 }
 
@@ -15,7 +16,7 @@ type Props = {
   src: string
   /** アイコンの色。`'sub'` (サブカラー) / `'gray'` (#A5A5A5) / `'main'` (メインカラー) / `'text'` (文字色)。省略時は `'sub'` */
   color?: IconColor
-  /** サイズ。`'small'` (24px) / `'large'` (39px)。省略時は `'large'` */
+  /** サイズ。`'small'` (24px) / `'medium'` (29px) / `'large'` (39px)。省略時は `'large'` */
   size?: IconSize
 } & (
   | {
@@ -38,12 +39,12 @@ type Props = {
  * 引数:
  * - src: string
  * - color?: 'sub' | 'gray' | 'main' | 'text'
- * - size?: 'small' | 'large'
+ * - size?: 'small' | 'medium' | 'large'
  * - onClick?: MouseEventHandler<HTMLButtonElement>
  * - aria-label?: string (onClick を指定する場合は必須)
  *
  * @example
- * <IconComponent src={image.アイコン名} color="sub / gray / main / text (デフォルト: sub)" size="small: 24px / large: 39px (デフォルト: large)" />
+ * <IconComponent src={image.アイコン名} color="sub / gray / main / text (デフォルト: sub)" size="small: 24px / medium: 29px / large: 39px (デフォルト: large)" />
  * <IconComponent src={image.アイコン名} onClick={クリックイベント} aria-label="概要" />
  */
 export default function IconComponent({

@@ -9,7 +9,7 @@ type Props = {
   label: string
   /** 選択中かどうか。true: 選択中 (メインカラー) / false: 未選択 (グレー)。省略時は false */
   selected?: boolean
-  /** アイコンのサイズ。`'small'` (24px) / `'large'` (39px)。省略時は `'large'` */
+  /** アイコンのサイズ。`'small'` (24px) / `'medium'` (29px) / `'large'` (39px)。省略時は `'large'` */
   iconSize?: IconSize
 }
 
@@ -32,7 +32,7 @@ const VARIANT_COLORS = {
  * - src: string
  * - label: string
  * - selected?: boolean
- * - iconSize?: 'small' | 'large'
+ * - iconSize?: 'small' | 'medium' | 'large'
  *
  * @example
  * <FooterMenuItemComponent src={image.アイコン名} label="アイコン下テキスト" />

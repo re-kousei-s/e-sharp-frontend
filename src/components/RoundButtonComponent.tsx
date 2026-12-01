@@ -5,7 +5,7 @@ import styles from './RoundButtonComponent.module.css'
 type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
   /** 中央に表示するアイコンの svg (例: `image.add`) */
   src: string
-  /** アイコンのサイズ。`'small'` (24px) / `'large'` (39px)。省略時は `'small'` */
+  /** アイコンのサイズ。`'small'` (24px) / `'medium'` (29px) / `'large'` (39px)。省略時は `'small'` */
   iconSize?: IconSize
   /** スクリーンリーダー向けのラベル (アイコンのみで文字がないため必須) */
   'aria-label': string
@@ -24,7 +24,7 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> & {
  *
  * 引数:
  * - src: string
- * - iconSize?: 'small' | 'large'
+ * - iconSize?: 'small' | 'medium' | 'large'
  * - aria-label(概要): string
  * - その他の button 属性: ButtonHTMLAttributes<HTMLButtonElement> (children を除く)
  *
