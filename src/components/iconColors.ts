@@ -1,7 +1,7 @@
 import { colors } from '../styles/colors'
 
 /** アイコンに指定できる色の名前 */
-export type IconColor = 'sub' | 'gray' | 'main' | 'text' | 'cancel' | 'black' | 'white'
+export type IconColor = 'sub' | 'gray' | 'main' | 'text' | 'cancel' | 'black' | 'white' | 'low' | 'moderate' | 'high'
 
 /** 色の名前と実際の色の対応 */
 export const ICON_COLORS: Record<IconColor, string> = {
@@ -12,4 +12,8 @@ export const ICON_COLORS: Record<IconColor, string> = {
   cancel: '#B36464',
   black: '#000',
   white: '#FFF',
+  // 混雑状況 (空いてる / 少し混雑 / 混雑)
+  low: '#6FAF8A',
+  moderate: '#D9AC55',
+  high: '#C97575',
 }

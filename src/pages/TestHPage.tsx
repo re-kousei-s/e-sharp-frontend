@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { image } from '../assets/icons'
 import CounterComponent from '../components/CounterComponent'
 import EventListComponent from '../components/EventListComponent'
+import EventStateComponent from '../components/EventStateComponent'
 import FooterMenuComponent from '../components/FooterMenuComponent'
 import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
 import GuideTextComponent from '../components/GuideTextComponent'
@@ -58,12 +59,11 @@ export default function TestHPage() {
           onChange={(e) => setFloorName(e.target.value)}
           onCancel={() => setFloorName('')}
         />
-        {/* 丸ボタン (inc / dec) の試し置き */}
-        <div style={{ display: 'flex', gap: '12px' }}>
-          <RoundButtonComponent type="dec" aria-label="減らす" />
-          <RoundButtonComponent type="inc" aria-label="増やす" />
-        </div>
         <CounterComponent value={count} onChange={setCount} />
+        {/* EventStateComponent の試し置き (押下処理は未実装) */}
+        <EventStateComponent state="low" />
+        <EventStateComponent state="moderate" />
+        <EventStateComponent state="high" />
         <EventListComponent inProgress title="開催中のイベント" buttonLabel="開催中" />
         <EventListComponent inProgress={false} title="イベント名〇〇〇〇〇〇〇〇〇〇" buttonLabel="終了" />
       </div>
