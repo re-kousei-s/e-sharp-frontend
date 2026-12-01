@@ -1,0 +1,38 @@
+
+.listBase {
+    width: 359px;
+    height: 463px;
+    border: 0.5px solid #C4D4FF;
+    border-radius: 10px;
+    background-color: #FFF;
+    box-shadow: 2px -4px 20px rgba(121, 134, 169, 0.05);
+    box-shadow: -2px 4px 20px rgba(121, 134, 169, 0.05);
+    padding-top: 20px;
+}
+
+.listTitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-main);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.listHeader {
+    display: flex;
+    flex-direction: row;
+    gap: 53px;
+}
+
+.listHeader p {
+    margin: 0;
+    padding-bottom: 6px;
+}
+
+.border {
+    height: 1px;
+    width: 319px;
+    background-color: var(--color-main);
+}
