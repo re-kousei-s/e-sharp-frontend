@@ -4,7 +4,6 @@ import EventStateButtonComponent from './EventStateButtonComponent'
 import TitleComponent from './TitleComponent'
 import styles from './EventListComponent.module.css'
 import IconComponent from './IconComponent'
-import { colors } from '../styles/colors'
 import { image } from '../assets/icons'
 
 type Props = {
