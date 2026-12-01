@@ -14,10 +14,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
 
-
-      { path: 'test-r', element: <TestRPage /> } 
+      { path: 'test-r', element: <TestRPage /> },
       { path: 'test-h', element: <TestHPage /> }
-
     ],
   },
 ])
