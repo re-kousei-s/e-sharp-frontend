@@ -1,5 +1,6 @@
 import { useState } from "react";
 import DialogBaseComponent from "../components/DialogBaseComponent";
+import ListBaseComponent from "../components/ListBaseComponent";
 
 export default function TestRPage() {
     const [isOpen, setIsOpen] = useState(true);
@@ -14,6 +15,8 @@ export default function TestRPage() {
                     onClose={() => setIsOpen(false)}
                 />
             )}
+
+            <ListBaseComponent></ListBaseComponent>
         </>
     )
 };
