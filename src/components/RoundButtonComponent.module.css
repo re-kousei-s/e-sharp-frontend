@@ -14,3 +14,20 @@
 .button svg {
   display: block;
 }
+
+/* type="inc" / "dec" 共通 */
+.small {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  /* 内側の枠線は inset の影で描く (円の寸法に影響しない) */
+  box-shadow: inset 0 0 0 0.3px #000;
+}
+
+.inc {
+  background-color: #FFF;
+}
+
+.dec {
+  background-color: #000;
+}

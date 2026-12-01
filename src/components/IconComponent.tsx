@@ -14,7 +14,7 @@ const ICON_SIZES: Record<IconSize, number> = {
 type Props = {
   /** svg ファイルの URL (例: `import plusIcon from '../assets/plus.svg'`) */
   src: string
-  /** アイコンの色。`'sub'` (サブカラー) / `'gray'` (#A5A5A5) / `'main'` (メインカラー) / `'text'` (文字色) / `'cancel'` (#B36464)。省略時は `'sub'` */
+  /** アイコンの色。`'sub'` (サブカラー) / `'gray'` (#A5A5A5) / `'main'` (メインカラー) / `'text'` (文字色) / `'cancel'` (#B36464) / `'black'` (#000) / `'white'` (#FFF)。省略時は `'sub'` */
   color?: IconColor
   /** サイズ。`'small'` (24px) / `'medium'` (29px) / `'large'` (39px)、または任意の数値 (px)。省略時は `'large'` */
   size?: IconSize | number
@@ -38,13 +38,13 @@ type Props = {
  *
  * 引数:
  * - src: string
- * - color?: 'sub' | 'gray' | 'main' | 'text' | 'cancel'
+ * - color?: 'sub' | 'gray' | 'main' | 'text' | 'cancel' | 'black' | 'white'
  * - size?: 'small' | 'medium' | 'large' | number
  * - onClick?: MouseEventHandler<HTMLButtonElement>
  * - aria-label?: string (onClick を指定する場合は必須)
  *
  * @example
- * <IconComponent src={image.アイコン名} color="sub / gray / main / text / cancel (デフォルト: sub)" size="small: 24px / medium: 29px / large: 39px (デフォルト: large)" />
+ * <IconComponent src={image.アイコン名} color="sub / gray / main / text / cancel / black / white (デフォルト: sub)" size="small: 24px / medium: 29px / large: 39px (デフォルト: large)" />
  * <IconComponent src={image.アイコン名} size={任意の数値} />
  * <IconComponent src={image.アイコン名} onClick={クリックイベント} aria-label="概要" />
  */
