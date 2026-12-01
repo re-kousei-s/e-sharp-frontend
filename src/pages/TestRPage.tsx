@@ -1,22 +1,61 @@
 import { useState } from "react";
 import DialogBaseComponent from "../components/DialogBaseComponent";
 import ListBaseComponent from "../components/ListBaseComponent";
+import RentalHistoryComponent from "../components/RentalHistoryComponent";
 
 export default function TestRPage() {
-    const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(true);
 
-    return(
-        <>    
-            {/*コンポーネント試しおき*/}
-            {isOpen && (
-                <DialogBaseComponent
-                    width="287px"
-                    height="233px"
-                    onClose={() => setIsOpen(false)}
-                />
-            )}
+  const rentalHistoryList = [
+    {
+      deviceId: "g474h2",
+      status: "貸与中",
+      returnDate: "2026/10/10",
+    },
+    {
+      deviceId: "a123b4",
+      status: "貸与中",
+      returnDate: "2026/10/15",
+    },
+    {
+      deviceId: "b567c8",
+      status: "返却済み",
+      returnDate: "2026/09/10",
+    },
+    {
+      deviceId: "c901d2",
+      status: "返却済み",
+      returnDate: "2026/09/15",
+    },
+  ] as const;
 
-            <ListBaseComponent></ListBaseComponent>
-        </>
-    )
-};
+  return (
+    <>
+      {/*コンポーネント試しおき*/}
+      {isOpen && (
+        <DialogBaseComponent
+          width="287px"
+          height="233px"
+          onClose={() => setIsOpen(false)}
+        />
+      )}
+
+      <ListBaseComponent />
+      {rentalHistoryList.map((item, index) => {
+        const isFirstReturned =
+          item.status === "返却済み" &&
+          (index === 0 || rentalHistoryList[index - 1].status !== "返却済み");
+
+        return (
+          <RentalHistoryComponent
+            key={item.deviceId}
+            deviceId={item.deviceId}
+            status={item.status}
+            returnDate={item.returnDate}
+            isFirstReturned={isFirstReturned}
+          />
+        );
+      })}
+    </>
+  );
+}
