@@ -3,10 +3,10 @@ import { image } from '../assets/icons'
 import IconComponent, { type IconSize } from './IconComponent'
 import styles from './RoundButtonComponent.module.css'
 
-// type 指定時のアイコンサイズ (px)
+// type 指定時のアイコンサイズ
 const SMALL_ICON_SIZE = 12
 
-// type ごとのアイコン画像と色 (円の色と大きさは CSS で指定)
+// type ごとのアイコン画像と色
 const VARIANTS = {
   inc: { src: image.add, color: 'white' },
   dec: { src: image.remove, color: 'title' },
@@ -18,13 +18,13 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> 
 } & (
   | {
       type?: undefined
-      /** 中央に表示するアイコンの svg (例: `image.add`) */
+      /** 中央に表示するアイコンの svg (image.~~で定義) */
       src: string
       /** アイコンのサイズ。`small` (24px) / `medium` (29px) / `large` (39px)。省略時は `small` */
       iconSize?: IconSize
     }
   | {
-      /** ボタンの種類。`inc` (黒い円に白の＋) / `dec` (白い円に黒の－)。省略時は通常の丸ボタン */
+      /** ボタンの種類。`inc` (加算) / `dec` (減算)。省略時は通常の丸ボタン */
       type: 'inc' | 'dec'
       src?: undefined
       iconSize?: undefined
@@ -36,8 +36,6 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> 
 
  * `type` を指定しない場合
  *
- * - 縦横: 38px
- * - 背景色: サブカラー
  * - アイコン: `src` で指定
  * - サイズ: `iconSize`で指定(デフォルト: small)
  *
