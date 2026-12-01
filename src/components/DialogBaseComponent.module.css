@@ -1,0 +1,22 @@
+.dialogOverlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.dialogBase {
+    background-color: white;
+    position: relative;
+    margin: auto;
+    border-radius: 10px;
+    color: var(--color-background);
+}
+
+.closeButton {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
