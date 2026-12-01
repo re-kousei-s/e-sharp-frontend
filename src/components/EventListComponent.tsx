@@ -57,7 +57,7 @@ export default function EventListComponent({
   const variant = inProgress ? styles.inProgress : styles.notInProgress
 
   return (
-    <BaseCardComponent color={inProgress ? 'sub' : 'white'} list>
+    <BaseCardComponent color={inProgress ? 'sub' : 'white'}>
       <div className={`${styles.content} ${variant}`}>
         <IconComponent src={image.event} size='medium' color={inProgress ? 'text' : 'sub'} />
         {/* アイコンとタイトルの区切り線 (装飾のため支援技術からは隠す) */}
