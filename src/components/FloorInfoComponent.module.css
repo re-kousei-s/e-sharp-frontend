@@ -1,0 +1,171 @@
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 359px;
+  padding: 20px;
+  border-radius: 10px;
+  /* 内側の枠線は inset の影で描く (寸法や中身の位置に影響しない) */
+  /* 2 つ目以降はドロップシャドウ (BaseCardComponent と同じ値。#7986A9 不透明度 5%。x / y / ぼかし の順) */
+  box-shadow:
+    inset 0 0 0 1px var(--state-color),
+    2px -4px 20px rgba(121, 134, 169, 0.05),
+    -2px 4px 20px rgba(121, 134, 169, 0.05);
+  /* 色の値は congestionStates.ts で定義 */
+  background-color: var(--state-background);
+}
+
+/* 閉じている場合: 高さを固定 */
+.closed {
+  height: 84px;
+}
+
+/* フロア名と開閉アイコンの行 (高さを固定し、開閉してもフロア名の位置が変わらないようにする) */
+.header {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* フロア名は 1 行で表示し、収まらない場合は「…」で省略する */
+.header > p {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 開いた場合に表示する内容 */
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+/* 混雑状況欄 (中の要素は高さ内で均等に配置) */
+.status {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 314px;
+  height: 163px;
+  padding: 20px 12px;
+  border-radius: 10px;
+  background-color: var(--color-background);
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-title);
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+/* 状況表示・人数表示の共通の枠 */
+.row {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 282px;
+  height: 33px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--color-title);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.stateRow {
+  background-color: var(--state-background);
+}
+
+.staffRow {
+  background-color: var(--color-text);
+}
+
+/* 「変更」: リンクの見た目のボタン (右端に配置) */
+.link {
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-main);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* 紐付け中端末欄 */
+.devices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 314px;
+}
+
+/* 表の列名 */
+.columns {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 28px 0 16px;
+  color: var(--color-title);
+  font-size: 14px;
+}
+
+.list {
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background-color: var(--color-background);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  /* 端末名と充電列の間隔 */
+  gap: 24px;
+  color: var(--color-title);
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+/* 行の間の仕切り線 (線と文字の間隔は 8px。一番上の上と一番下の下には引かない) */
+.item + .item {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-text);
+}
+
+/* 端末名は 1 行で表示し、充電列の手前で「…」で省略する */
+.deviceName {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* 充電列: 幅を固定する (列名「充電」の左端は、一覧の余白の内側の右端から 40px) */
+.battery,
+.lowBattery {
+  flex-shrink: 0;
+  width: 40px;
+  text-align: right;
+}
+
+/* 充電の残量が少ない場合 */
+.lowBattery {
+  color: #C97575;
+}

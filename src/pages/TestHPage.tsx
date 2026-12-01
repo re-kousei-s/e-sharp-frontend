@@ -4,6 +4,7 @@ import ButtonBaseComponent from '../components/ButtonBaseComponent'
 import CounterComponent from '../components/CounterComponent'
 import EventListComponent from '../components/EventListComponent'
 import EventStateComponent from '../components/EventStateComponent'
+import FloorInfoComponent from '../components/FloorInfoComponent'
 import FooterMenuComponent from '../components/FooterMenuComponent'
 import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
 import GuideTextComponent from '../components/GuideTextComponent'
@@ -16,6 +17,16 @@ const footerMenus = [
   { src: image.rental, label: 'レンタル' },
   { src: image.event, label: 'イベント' },
   { src: image.mobile, label: '端末一覧' },
+]
+
+// FloorInfoComponent の試し置き用の端末一覧 (10% 以下の表示の境目と、長い端末名を含む)
+const testDevices = [
+  { id: '1', name: '端末A', battery: 100 },
+  { id: '2', name: '端末B', battery: 45 },
+  { id: '3', name: '端末C', battery: 11 },
+  { id: '4', name: '端末D', battery: 10 },
+  { id: '5', name: '端末E', battery: 5 },
+  { id: '6', name: '名前がとても長い端末〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇〇', battery: 0 },
 ]
 
 export default function TestHPage() {
@@ -48,6 +59,31 @@ export default function TestHPage() {
           paddingBottom: '89px',
         }}
       >
+        {/* FloorInfoComponent の試し置き (「変更」の押下処理は未実装) */}
+        <FloorInfoComponent
+          floorName="1F フロア"
+          state="low"
+          staffCount={3}
+          devices={testDevices}
+          onChangeState={() => {}}
+          onChangeStaff={() => {}}
+        />
+        <FloorInfoComponent
+          floorName="名前がとても長いフロア〇〇〇〇〇〇〇〇〇〇"
+          state="moderate"
+          staffCount={0}
+          devices={[]}
+          onChangeState={() => {}}
+          onChangeStaff={() => {}}
+        />
+        <FloorInfoComponent
+          floorName="3F フロア"
+          state="high"
+          staffCount={12}
+          devices={testDevices.slice(0, 1)}
+          onChangeState={() => {}}
+          onChangeStaff={() => {}}
+        />
         <NameInputComponent
           target="event"
           value={eventName}
