@@ -20,12 +20,12 @@ type Props = {
   onChange: ChangeEventHandler<HTMLInputElement>
 } & (
   | {
-      /** 入力する対象。`event` (イベント名) / `floor` (フロア名) */
+      /** 入力する対象(`target`)が イベントの場合 */
       target: 'event'
       onCancel?: undefined
     }
-  | {
-      /** 入力する対象。`event` (イベント名) / `floor` (フロア名) */
+  | { 
+      /** 入力する対象(`target`)が フロアの場合 */
       target: 'floor'
       /** キャンセルアイコンを押したときの処理 (target が floor の場合は必須) */
       onCancel: MouseEventHandler<HTMLButtonElement>
@@ -33,17 +33,13 @@ type Props = {
 )
 
 /**
- * イベント名・フロア名の入力欄 (白の BaseCardComponent)。
+ * イベント名・フロア名の入力(作成)カード
  *
- * 入力する対象は、`target` で切り替える。
+ * 入力する対象は、`target` で切り替え(`event` | `floor`)
  *
- * `event` の場合は、左端にアイコン枠 (現在は見た目のみ)、その右に入力欄を配置する。
+ * 入力値は、呼び出し側が `value` と `onChange` で管理
  *
- * `floor` の場合は、左端に入力欄、右端にキャンセルアイコンを配置する。
- *
- * 入力値は、呼び出し側が `value` と `onChange` で管理する。
- *
- * `floor` の場合は `onCancel` が必須で、キャンセル時の処理は呼び出し側で行う。
+ * `floor` の場合は `onCancel`(キャンセルボタンの処理) 必須
  *
  * 引数:
  * - target: 'event' | 'floor'
@@ -53,7 +49,7 @@ type Props = {
  *
  * @example
  * <NameInputComponent target="event" value={入力値} onChange={入力時の処理} />
- * <NameInputComponent target="floor" value={入力値} onChange={入力時の処理} onCancel={キャンセル時の処理} />
+ * <NameInputComponent target="floor" value={入力値} onChange={入力時の処理} onCancel={キャンセル処理} />
  */
 export default function NameInputComponent({ target, value, onChange, onCancel }: Props) {
   return (
@@ -61,7 +57,6 @@ export default function NameInputComponent({ target, value, onChange, onCancel }
       <div className={styles.content}>
         {target === 'event' && (
           <div className={styles.photo}>
-            {/* CSS の dashed では破線の長さと間隔を指定できないため、枠は SVG で描く */}
             <svg className={styles.photoBorder} aria-hidden="true">
               <rect x="0.5" y="0.5" width="38" height="38" rx="2.5" />
             </svg>
