@@ -1,7 +1,7 @@
 import type { CSSProperties, MouseEventHandler } from 'react'
 import { CONGESTION_STATES, type CongestionState } from './congestionStates'
 import IconComponent from './IconComponent'
-import styles from './EventStateComponent.module.css'
+import styles from './CongestionStateComponent.module.css'
 
 type Props = {
   /** 混雑状況。`low` (空いてる) / `moderate` (少し混雑) / `high` (混雑) */
@@ -28,9 +28,9 @@ type Props = {
  * - onClick?: MouseEventHandler<HTMLButtonElement>
  *
  * @example
- * <EventStateComponent state="low / moderate / high" onClick={クリックイベント} />
+ * <CongestionStateComponent state="low / moderate / high" onClick={クリックイベント} />
  */
-export default function EventStateComponent({ state, onClick }: Props) {
+export default function CongestionStateComponent({ state, onClick }: Props) {
   const { label, icon, color, background } = CONGESTION_STATES[state]
   const style = { '--state-color': color, '--state-background': background } as CSSProperties
 
