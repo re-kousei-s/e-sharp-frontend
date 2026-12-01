@@ -9,6 +9,7 @@ import arrowDown from './arrow-down.svg'
 import arrowLeft from './arrow-left.svg'
 import arrowRight from './arrow-right.svg'
 import arrowUp from './arrow-up.svg'
+import cancel from "./cancel.svg";
 import camera from './camera.svg'
 import circle from './circle.svg'
 import close from './close.svg'
@@ -34,6 +35,7 @@ export const image = {
   arrowLeft,
   arrowRight,
   arrowUp,
+  cancel,
   camera,
   circle,
   close,
