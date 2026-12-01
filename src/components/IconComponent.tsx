@@ -2,7 +2,6 @@ import type { CSSProperties, MouseEventHandler } from 'react'
 import { ICON_COLORS, type IconColor } from './iconColors'
 import styles from './IconComponent.module.css'
 
-/** アイコンのサイズ (small: 24px / medium: 29px / large: 39px) */
 export type IconSize = 'small' | 'medium' | 'large'
 
 const ICON_SIZES: Record<IconSize, number> = {
@@ -12,19 +11,24 @@ const ICON_SIZES: Record<IconSize, number> = {
 }
 
 type Props = {
-  /** svg ファイルの URL (例: `import plusIcon from '../assets/plus.svg'`) */
+  /** svg ファイルの URL(image.~~で指定) */
   src: string
-  /** アイコンの色。`sub` (サブカラー) / `gray` (#A5A5A5) / `main` (メインカラー) / `text` (文字色) / `cancel` (#B36464) / `title` (タイトル色) / `white` (#FFF) / `low` (#6FAF8A) / `moderate` (#D9AC55) / `high` (#C97575)。省略時は `sub` */
+  /** アイコンの色
+   * sub (サブカラー: デフォルト) / main (メインカラー) / text(文字色) / title(タイトル色)  // 共通定義カラー
+   * low(#6FAF8A) / moderate(#D9AC55) / high(#C97575)             // 混雑状況カラー
+   * gray (#A5A5A5) / cancel(#B36464) / white(#FFF) // その他
+   */
   color?: IconColor
-  /** サイズ。`small` (24px) / `medium` (29px) / `large` (39px)、または任意の数値 (px)。省略時は `large` */
+  /** サイズ
+   * small(24px) / medium(29px) / large(39px: デフォルト)、または任意の数値 (px)
+   */
   size?: IconSize | number
 } & (
-  | {
+  | { // クリック処理がない場合は aria-label 不要
       onClick?: undefined
       'aria-label'?: undefined
     }
   | {
-      /** クリックしたときの処理。指定するとアイコンがボタンとして描画される */
       onClick: MouseEventHandler<HTMLButtonElement>
       /** スクリーンリーダー向けのラベル (onClick を指定する場合は必須) */
       'aria-label': string
@@ -32,19 +36,22 @@ type Props = {
 )
 
 /**
- * svg アイコン。
+ * svg アイコン
  *
- * `onClick` を指定する場合は、`aria-label` も必須。
+ * `onClick` を指定する場合は、`aria-label` (概要テキスト)も必須。
  *
  * 引数:
  * - src: string
- * - color?: 'sub' | 'gray' | 'main' | 'text' | 'cancel' | 'title' | 'white' | 'low' | 'moderate' | 'high'
- * - size?: 'small' | 'medium' | 'large' | number
+ * - color?: 
+ *   - 共通定義カラー: `sub` (デフォルト) / `main` / `text` / `title`
+ *   - 混雑状況カラー: `low` / `moderate` / `high`
+ *   - その他: `gray`(#A5A5A5) / `cancel`(#B36464) / `white`(#FFF)
+ * - size?: `small` | `medium` | `large` | 任意の数字
  * - onClick?: MouseEventHandler<HTMLButtonElement>
  * - aria-label?: string (onClick を指定する場合は必須)
  *
  * @example
- * <IconComponent src={image.アイコン名} color="sub / gray / main / text / cancel / title / white / low / moderate / high (デフォルト: sub)" size="small: 24px / medium: 29px / large: 39px (デフォルト: large)" />
+ * <IconComponent src={image.アイコン名} color="gray" size="small" />
  * <IconComponent src={image.アイコン名} size={任意の数値} />
  * <IconComponent src={image.アイコン名} onClick={クリックイベント} aria-label="概要" />
  */
