@@ -3,7 +3,7 @@ import styles from './TitleComponent.module.css'
 type Props = {
   /** 見出しとして表示するテキスト */
   title: string
-  /** 文字色。`'title'` (タイトルカラー) / `'white'` (#FFF)。省略時は `'title'` */
+  /** 文字色。`title` (タイトルカラー) / `white` (#FFF)。省略時は `title` */
   color?: 'title' | 'white'
 }
 

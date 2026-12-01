@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import styles from './BaseCardComponent.module.css'
 
 type Props = {
-  /** 背景色。`'sub'` (サブカラー) / `'white'` (#fff・枠線あり)。省略時は `'white'` */
+  /** 背景色。`sub` (サブカラー) / `white` (#fff・枠線あり)。省略時は `white` */
   color?: 'sub' | 'white'
   /** true にすると高さを 84px に固定する。省略時は false (高さは中身に合わせる) */
   list?: boolean

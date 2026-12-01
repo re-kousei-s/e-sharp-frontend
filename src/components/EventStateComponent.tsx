@@ -4,7 +4,7 @@ import IconComponent from './IconComponent'
 import styles from './EventStateComponent.module.css'
 
 type Props = {
-  /** 混雑状況。`'low'` (空いてる) / `'moderate'` (少し混雑) / `'high'` (混雑) */
+  /** 混雑状況。`low` (空いてる) / `moderate` (少し混雑) / `high` (混雑) */
   state: CongestionState
   /** 押下したときの処理 */
   onClick?: MouseEventHandler<HTMLButtonElement>

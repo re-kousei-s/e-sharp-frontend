@@ -20,11 +20,11 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> 
       type?: undefined
       /** 中央に表示するアイコンの svg (例: `image.add`) */
       src: string
-      /** アイコンのサイズ。`'small'` (24px) / `'medium'` (29px) / `'large'` (39px)。省略時は `'small'` */
+      /** アイコンのサイズ。`small` (24px) / `medium` (29px) / `large` (39px)。省略時は `small` */
       iconSize?: IconSize
     }
   | {
-      /** ボタンの種類。`'inc'` (黒い円に白の＋) / `'dec'` (白い円に黒の－)。省略時は通常の丸ボタン */
+      /** ボタンの種類。`inc` (黒い円に白の＋) / `dec` (白い円に黒の－)。省略時は通常の丸ボタン */
       type: 'inc' | 'dec'
       src?: undefined
       iconSize?: undefined

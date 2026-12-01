@@ -21,7 +21,7 @@ export type FloorDevice = {
 type Props = {
   /** フロア名 */
   floorName: string
-  /** 混雑状況。`'low'` (空いてる) / `'moderate'` (少し混雑) / `'high'` (混雑) */
+  /** 混雑状況。`low` (空いてる) / `moderate` (少し混雑) / `high` (混雑) */
   state: CongestionState
   /** スタッフ人数 */
   staffCount: number

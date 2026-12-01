@@ -20,12 +20,12 @@ type Props = {
   onChange: ChangeEventHandler<HTMLInputElement>
 } & (
   | {
-      /** 入力する対象。`'event'` (イベント名) / `'floor'` (フロア名) */
+      /** 入力する対象。`event` (イベント名) / `floor` (フロア名) */
       target: 'event'
       onCancel?: undefined
     }
   | {
-      /** 入力する対象。`'event'` (イベント名) / `'floor'` (フロア名) */
+      /** 入力する対象。`event` (イベント名) / `floor` (フロア名) */
       target: 'floor'
       /** キャンセルアイコンを押したときの処理 (target が floor の場合は必須) */
       onCancel: MouseEventHandler<HTMLButtonElement>

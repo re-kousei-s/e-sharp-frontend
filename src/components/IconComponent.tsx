@@ -14,9 +14,9 @@ const ICON_SIZES: Record<IconSize, number> = {
 type Props = {
   /** svg ファイルの URL (例: `import plusIcon from '../assets/plus.svg'`) */
   src: string
-  /** アイコンの色。`'sub'` (サブカラー) / `'gray'` (#A5A5A5) / `'main'` (メインカラー) / `'text'` (文字色) / `'cancel'` (#B36464) / `'title'` (タイトル色) / `'white'` (#FFF) / `'low'` (#6FAF8A) / `'moderate'` (#D9AC55) / `'high'` (#C97575)。省略時は `'sub'` */
+  /** アイコンの色。`sub` (サブカラー) / `gray` (#A5A5A5) / `main` (メインカラー) / `text` (文字色) / `cancel` (#B36464) / `title` (タイトル色) / `white` (#FFF) / `low` (#6FAF8A) / `moderate` (#D9AC55) / `high` (#C97575)。省略時は `sub` */
   color?: IconColor
-  /** サイズ。`'small'` (24px) / `'medium'` (29px) / `'large'` (39px)、または任意の数値 (px)。省略時は `'large'` */
+  /** サイズ。`small` (24px) / `medium` (29px) / `large` (39px)、または任意の数値 (px)。省略時は `large` */
   size?: IconSize | number
 } & (
   | {
