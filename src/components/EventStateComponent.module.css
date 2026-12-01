@@ -13,21 +13,10 @@
   border-radius: 10px;
   /* 内側の枠線は inset の影で描く (寸法や中身の位置に影響しない) */
   box-shadow: inset 0 0 0 1px var(--state-color);
+  /* 色の値は congestionStates.ts で定義 */
+  background-color: var(--state-background);
   font-family: inherit;
   cursor: pointer;
-}
-
-/* state ごとの背景色 */
-.low {
-  background-color: #EEF6F0;
-}
-
-.moderate {
-  background-color: #FFF7E8;
-}
-
-.high {
-  background-color: #FBEFEF;
 }
 
 .text {

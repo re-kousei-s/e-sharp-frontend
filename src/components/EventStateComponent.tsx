@@ -1,19 +1,11 @@
 import type { CSSProperties, MouseEventHandler } from 'react'
-import { image } from '../assets/icons'
-import { ICON_COLORS } from './iconColors'
+import { CONGESTION_STATES, type CongestionState } from './congestionStates'
 import IconComponent from './IconComponent'
 import styles from './EventStateComponent.module.css'
 
-// state ごとのアイコンとテキスト (アイコンと枠線の色は iconColors.ts の同名の色、背景色は CSS で指定)
-const STATES = {
-  low: { src: image.circle, text: '今が狙い目' },
-  moderate: { src: image.triangle, text: '混み始め' },
-  high: { src: image.close, text: '今は避けよう' },
-} as const
-
 type Props = {
   /** 混雑状況。`'low'` (空いてる) / `'moderate'` (少し混雑) / `'high'` (混雑) */
-  state: keyof typeof STATES
+  state: CongestionState
   /** 押下したときの処理 */
   onClick?: MouseEventHandler<HTMLButtonElement>
 }
@@ -23,7 +15,7 @@ type Props = {
  *
  * 左端にアイコン、その 20px 右にテキストを配置する。
  *
- * アイコン・テキスト・背景色・アイコンと枠線の色は、`state` で切り替わる。
+ * アイコン・テキスト・背景色・アイコンと枠線の色は、`state` で切り替わる (定義は congestionStates.ts)。
  *
  * - `low` (空いてる): 緑の丸「今が狙い目」
  * - `moderate` (少し混雑): 黄の三角「混み始め」
@@ -39,14 +31,13 @@ type Props = {
  * <EventStateComponent state="low / moderate / high" onClick={クリックイベント} />
  */
 export default function EventStateComponent({ state, onClick }: Props) {
-  const { src, text } = STATES[state]
-  // 枠線の色はアイコンの色と同じ値を使う
-  const style = { '--state-color': ICON_COLORS[state] } as CSSProperties
+  const { label, icon, color, background } = CONGESTION_STATES[state]
+  const style = { '--state-color': color, '--state-background': background } as CSSProperties
 
   return (
-    <button type="button" className={`${styles.state} ${styles[state]}`} style={style} onClick={onClick}>
-      <IconComponent src={src} color={state} size="medium" />
-      <span className={styles.text}>{text}</span>
+    <button type="button" className={styles.state} style={style} onClick={onClick}>
+      <IconComponent src={icon} color={state} size="medium" />
+      <span className={styles.text}>{label}</span>
     </button>
   )
 }

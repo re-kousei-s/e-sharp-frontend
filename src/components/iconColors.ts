@@ -1,4 +1,5 @@
 import { colors } from '../styles/colors'
+import { CONGESTION_STATES } from './congestionStates'
 
 /** アイコンに指定できる色の名前 */
 export type IconColor = 'sub' | 'gray' | 'main' | 'text' | 'cancel' | 'black' | 'white' | 'low' | 'moderate' | 'high'
@@ -13,7 +14,7 @@ export const ICON_COLORS: Record<IconColor, string> = {
   black: '#000',
   white: '#FFF',
   // 混雑状況 (空いてる / 少し混雑 / 混雑)
-  low: '#6FAF8A',
-  moderate: '#D9AC55',
-  high: '#C97575',
+  low: CONGESTION_STATES.low.color,
+  moderate: CONGESTION_STATES.moderate.color,
+  high: CONGESTION_STATES.high.color,
 }
