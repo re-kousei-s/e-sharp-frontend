@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { image } from '../assets/icons'
+import ButtonBaseComponent from '../components/ButtonBaseComponent'
 import CounterComponent from '../components/CounterComponent'
 import EventListComponent from '../components/EventListComponent'
 import EventStateComponent from '../components/EventStateComponent'
@@ -60,6 +61,12 @@ export default function TestHPage() {
           onCancel={() => setFloorName('')}
         />
         <CounterComponent value={count} onChange={setCount} />
+        {/* ButtonBaseComponent の試し置き (押下処理はなし) */}
+        <ButtonBaseComponent>文字サイズ16</ButtonBaseComponent>
+        <ButtonBaseComponent fontSize={20}>
+          <IconComponent src={image.add} color="text" size="small" />
+          文字サイズ20
+        </ButtonBaseComponent>
         {/* EventStateComponent の試し置き (押下処理は未実装) */}
         <EventStateComponent state="low" />
         <EventStateComponent state="moderate" />
