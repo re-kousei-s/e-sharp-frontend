@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import RootLayout from '../layouts/RootLayout'
 import HomePage from '../pages/HomePage'
+import TestHPage from '../pages/TestHPage'
 
 // アプリ全体のルート定義
 // ページを追加するときは children に { path: 'xxx', element: <XxxPage /> } を追加する
@@ -10,6 +11,8 @@ export const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      
+      { path: 'test-h', element: <TestHPage /> }
     ],
   },
 ])

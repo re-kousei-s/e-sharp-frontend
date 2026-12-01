@@ -25,9 +25,9 @@
 }
 
 .inc {
-  background-color: #FFF;
+  background-color: #000;
 }
 
 .dec {
-  background-color: #000;
+  background-color: #FFF;
 }
