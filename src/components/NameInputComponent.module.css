@@ -1,0 +1,70 @@
+/* 横並び・上下中央 */
+.content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+/* 左端のアイコン枠 (アイコンとラベルを縦に並べて中央に配置) */
+.photo {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 39px;
+  height: 39px;
+}
+
+/* 破線の枠 (角の半径 3px) */
+.photoBorder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-main);
+  stroke-width: 1;
+  stroke-dasharray: 6 6;
+}
+
+.photoLabel {
+  color: var(--color-main);
+  font-size: 7px;
+  line-height: 1.2;
+}
+
+/* 入力欄 (下線のみ) */
+.input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 39px;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid var(--color-sub);
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  font-family: inherit;
+}
+
+.input::placeholder {
+  color: #A5A5A5;
+}
+
+/* target ごとの文字サイズと太さ */
+.event {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.floor {
+  font-size: 16px;
+  font-weight: 600;
+  /* 下線は event (1px) より細くする */
+  border-bottom-width: 0.5px;
+}
