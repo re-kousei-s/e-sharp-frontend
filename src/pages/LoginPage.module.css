@@ -1,0 +1,35 @@
+/* 全要素を左右中央に揃える */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* 公式ボタンの画像をそのまま押せるボタンにする (ボタンの見た目は打ち消す) */
+.button {
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* 横幅 319px。高さは、縦横比を保って決まる (約 71px) */
+.button img {
+  display: block;
+  width: 319px;
+  height: auto;
+}
+
+.error {
+  max-width: 319px;
+  margin: 12px 0 0;
+  color: #C97575;
+  font-size: 14px;
+}
