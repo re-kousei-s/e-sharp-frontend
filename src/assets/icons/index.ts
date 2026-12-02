@@ -19,6 +19,7 @@ import draw from './draw.svg'
 import event from './event.svg'
 import expand from './expand.svg'
 import footerTab from './footer-tab.svg'
+import google from './google.svg'
 import line from './line.svg'
 import mobile from './mobile.svg'
 import remove from './remove.svg'
@@ -45,6 +46,7 @@ export const image = {
   event,
   expand,
   footerTab,
+  google,
   line,
   mobile,
   remove,
