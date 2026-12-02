@@ -4,6 +4,7 @@ import ListBaseComponent from "../components/ListBaseComponent";
 import RentalHistoryComponent from "../components/RentalHistoryComponent";
 import MobileListComponent from "../components/MobileListComponent";
 import SettingOptionComponent from "../components/SettingOptionComponent";
+import FormItemComponent from "../components/FormItemComponent";
 
 export default function TestRPage() {
   const [isOpen, setIsOpen] = useState(true);
@@ -34,6 +35,8 @@ export default function TestRPage() {
   const [permission, setPermission] = useState<"許可する" | "許可しない">(
     "許可する",
   );
+
+  const [deviceName, setDeviceName] = useState("");
 
   return (
     <>
@@ -72,6 +75,14 @@ export default function TestRPage() {
         settingText="イベント開始・停止"
         permission={permission}
         onPermissionChange={setPermission}
+      />
+
+      <FormItemComponent
+        label="宛先名"
+        isRequired={true}
+        value={deviceName}
+        onChange={setDeviceName}
+        placeholder="ECC太郎"
       />
     </>
   );
