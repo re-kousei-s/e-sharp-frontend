@@ -3,7 +3,7 @@ import { image } from '../assets/icons'
 import ButtonBaseComponent from '../components/ButtonBaseComponent'
 import CounterComponent from '../components/CounterComponent'
 import EventListComponent from '../components/EventListComponent'
-import EventStateComponent from '../components/EventStateComponent'
+import CongestionStateComponent from '../components/CongestionStateComponent'
 import FloorInfoComponent from '../components/FloorInfoComponent'
 import FooterMenuComponent from '../components/FooterMenuComponent'
 import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
@@ -103,10 +103,9 @@ export default function TestHPage() {
           <IconComponent src={image.add} color="text" size="small" />
           文字サイズ20
         </ButtonBaseComponent>
-        {/* EventStateComponent の試し置き (押下処理は未実装) */}
-        <EventStateComponent state="low" />
-        <EventStateComponent state="moderate" />
-        <EventStateComponent state="high" />
+        <CongestionStateComponent state="low" />
+        <CongestionStateComponent state="moderate" />
+        <CongestionStateComponent state="high" />
         <EventListComponent inProgress title="開催中のイベント" buttonLabel="開催中" />
         <EventListComponent inProgress={false} title="イベント名〇〇〇〇〇〇〇〇〇〇" buttonLabel="終了" />
       </div>

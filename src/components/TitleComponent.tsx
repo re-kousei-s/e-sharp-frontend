@@ -3,14 +3,14 @@ import styles from './TitleComponent.module.css'
 type Props = {
   /** 見出しとして表示するテキスト */
   title: string
-  /** 文字色。`'title'` (タイトルカラー) / `'white'` (#FFF)。省略時は `'title'` */
+  /** 文字色。`title` (タイトルカラー) / `white` (#FFF)。省略時は `title` */
   color?: 'title' | 'white'
 }
 
 /**
- * ページ見出し (文字サイズ 24px / bold)。
+ * 見出しテキスト
  *
- * 文字色はタイトルカラー / 白の 2 種類で、`color` で切り替える。
+ * 文字色(`color`)はタイトルカラー(黒) / 白の 2種 (デフォルト: タイトルカラー)
  *
  * 引数:
  * - title: string

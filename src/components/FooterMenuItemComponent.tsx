@@ -3,30 +3,28 @@ import { ICON_COLORS } from './iconColors'
 import styles from './FooterMenuItemComponent.module.css'
 
 type Props = {
-  /** svg ファイルの URL */
+  /** svg ファイルの URL(image.~~で指定) */
   src: string
-  /** アイコンの下に表示するガイドテキスト (13px) */
+  /** アイコンの下に表示するガイドテキスト */
   label: string
   /** 選択中かどうか。true: 選択中 (メインカラー) / false: 未選択 (グレー)。省略時は false */
   selected?: boolean
-  /** アイコンのサイズ。`'small'` (24px) / `'medium'` (29px) / `'large'` (39px)。省略時は `'large'` */
+  /** アイコンのサイズ。`small` (24px) / `medium` (29px) / `large` (39px)。省略時は `large` */
   iconSize?: IconSize
 }
 
-/** バリアントごとの色 (アイコンとテキスト共通) */
+/** 選択状態別の色定義 (アイコンとテキスト共通) */
 const VARIANT_COLORS = {
   unselected: 'gray',
   selected: 'main',
 } as const
 
 /**
- * フッターメニュー用の項目。
+ * フッターメニュー項目
  *
- * アイコンの下にガイドテキストを 3px 空けて配置し、左右中央揃えにする。
+ * 未選択 / 選択中の 2種類を`selected` で切り替え
  *
- * バリアントは未選択 / 選択中の 2 種類で、`selected` で切り替える。
- *
- * FooterMenuComponent の子として並べて使う。
+ * FooterMenuComponentの`children`として使用
  *
  * 引数:
  * - src: string

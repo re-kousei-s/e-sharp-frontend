@@ -11,15 +11,9 @@ type Props = {
 }
 
 /**
- * イベントの状態を表示するボタン (幅 73px / 高さ 44px / 角の半径 5px / 内側の枠線 1px)。
+ * イベントの状態変更ボタン
  *
- * `inProgress` が true の場合は、背景色がサブカラー、枠線とテキストが白 (#FFF)。
- *
- * `inProgress` が false の場合は、背景色が背景色 (colors.background)、枠線とテキストがサブカラー。
- *
- * テキストは上下左右の中央に配置する。
- *
- * EventListComponent の中に配置して使う。
+ * EventListComponent の中に配置
  *
  * 引数:
  * - label: string

@@ -7,7 +7,7 @@ import IconComponent from './IconComponent'
 import { image } from '../assets/icons'
 
 type Props = {
-  /** 開催中かどうか。カードと内部要素の配色が切り替わる */
+  /** 開催中であるか */
   inProgress: boolean
   /** イベントのタイトル */
   title: string
@@ -18,21 +18,9 @@ type Props = {
 }
 
 /**
- * イベント一覧の 1 件分を表示するカード。
+ * イベント一覧の 1 件分を表示するカード
  *
- * 背景は BaseCardComponent (高さ固定の `list` 指定)。
- *
- * 内部要素は横並びにし、上下中央に揃える。
- *
- * 左端からアイコン・縦線・タイトルを 8px 間隔で並べ、状態ボタンは右端に配置する。
- *
- * タイトルは 1 行で表示し、収まらない場合は「…」で省略する。
- *
- * アイコンとタイトルの間に、文字色と同じ色の縦線 (長さ 44px) を配置する。
- *
- * `inProgress` が true の場合は、背景色がサブカラー、タイトルと文字色が白 (#FFF)。
- *
- * `inProgress` が false の場合は、背景色が白、タイトルがタイトルカラー、文字色がサブカラー。
+ * 開催中は`inProgress`, それ以外は`inProgress={false}`
  *
  * 引数:
  * - inProgress: boolean
@@ -42,7 +30,7 @@ type Props = {
  *
  * @example
  * <EventListComponent
- *   inProgress
+ *   inProgress  // 開催中以外は後ろに ={false}
  *   title="イベント名"
  *   buttonLabel="表示テキスト"
  *   onButtonClick={クリックイベント}
@@ -57,10 +45,10 @@ export default function EventListComponent({
   const variant = inProgress ? styles.inProgress : styles.notInProgress
 
   return (
-    <BaseCardComponent color={inProgress ? 'sub' : 'white'} list>
+    <BaseCardComponent color={inProgress ? 'sub' : 'white'}>
       <div className={`${styles.content} ${variant}`}>
         <IconComponent src={image.event} size='medium' color={inProgress ? 'text' : 'sub'} />
-        {/* アイコンとタイトルの区切り線 (装飾のため支援技術からは隠す) */}
+        {/* アイコンとタイトルの区切り線 */}
         <span className={styles.divider} aria-hidden="true" />
         <TitleComponent title={title} color={inProgress ? 'white' : 'title'} />
         <EventStateButtonComponent

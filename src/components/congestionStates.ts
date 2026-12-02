@@ -17,5 +17,5 @@ export const CONGESTION_STATES = {
   high: { label: '今は避けよう', icon: image.close, color: '#C97575', background: '#FBEFEF' },
 } as const
 
-/** 混雑状況。`'low'` (空いてる) / `'moderate'` (少し混雑) / `'high'` (混雑) */
+/** 混雑状況。`low` (空いてる) / `moderate` (少し混雑) / `high` (混雑) */
 export type CongestionState = keyof typeof CONGESTION_STATES
