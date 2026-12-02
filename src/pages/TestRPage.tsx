@@ -3,6 +3,7 @@ import DialogBaseComponent from "../components/DialogBaseComponent";
 import ListBaseComponent from "../components/ListBaseComponent";
 import RentalHistoryComponent from "../components/RentalHistoryComponent";
 import MobileListComponent from "../components/MobileListComponent";
+import SettingOptionComponent from "../components/SettingOptionComponent";
 
 export default function TestRPage() {
   const [isOpen, setIsOpen] = useState(true);
@@ -29,6 +30,10 @@ export default function TestRPage() {
       returnDate: "2026/09/15",
     },
   ] as const;
+
+  const [permission, setPermission] = useState<"許可する" | "許可しない">(
+    "許可する",
+  );
 
   return (
     <>
@@ -61,6 +66,12 @@ export default function TestRPage() {
         deviceId="c901d2"
         charging="70%"
         linkedSection="1階_エントランス"
+      />
+
+      <SettingOptionComponent
+        settingText="イベント開始・停止"
+        permission={permission}
+        onPermissionChange={setPermission}
       />
     </>
   );
