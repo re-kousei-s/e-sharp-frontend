@@ -2,6 +2,7 @@ import { useState } from "react";
 import DialogBaseComponent from "../components/DialogBaseComponent";
 import ListBaseComponent from "../components/ListBaseComponent";
 import RentalHistoryComponent from "../components/RentalHistoryComponent";
+import MobileListComponent from "../components/MobileListComponent";
 
 export default function TestRPage() {
   const [isOpen, setIsOpen] = useState(true);
@@ -39,7 +40,6 @@ export default function TestRPage() {
           onClose={() => setIsOpen(false)}
         />
       )}
-
       <ListBaseComponent />
       {rentalHistoryList.map((item, index) => {
         const isFirstReturned =
@@ -56,6 +56,12 @@ export default function TestRPage() {
           />
         );
       })}
+
+      <MobileListComponent
+        deviceId="c901d2"
+        charging="70%"
+        linkedSection="1階_エントランス"
+      />
     </>
   );
 }
