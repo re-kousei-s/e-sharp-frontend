@@ -1,0 +1,5 @@
+.border {
+    width: 345px;
+    height: 1px;
+    background-color: var(--color-main);
+}
