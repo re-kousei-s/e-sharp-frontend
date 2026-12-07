@@ -2,6 +2,9 @@ import { useState } from "react";
 import DialogBaseComponent from "../components/DialogBaseComponent";
 import ListBaseComponent from "../components/ListBaseComponent";
 import RentalHistoryComponent from "../components/RentalHistoryComponent";
+import MobileListComponent from "../components/MobileListComponent";
+import SettingOptionComponent from "../components/SettingOptionComponent";
+import FormItemComponent from "../components/FormItemComponent";
 
 export default function TestRPage() {
   const [isOpen, setIsOpen] = useState(true);
@@ -29,6 +32,12 @@ export default function TestRPage() {
     },
   ] as const;
 
+  const [permission, setPermission] = useState<"許可する" | "許可しない">(
+    "許可する",
+  );
+
+  const [deviceName, setDeviceName] = useState("");
+
   return (
     <>
       {/*コンポーネント試しおき*/}
@@ -39,7 +48,6 @@ export default function TestRPage() {
           onClose={() => setIsOpen(false)}
         />
       )}
-
       <ListBaseComponent />
       {rentalHistoryList.map((item, index) => {
         const isFirstReturned =
@@ -56,6 +64,26 @@ export default function TestRPage() {
           />
         );
       })}
+
+      <MobileListComponent
+        deviceId="c901d2"
+        charging="70%"
+        linkedSection="1階_エントランス"
+      />
+
+      <SettingOptionComponent
+        settingText="イベント開始・停止"
+        permission={permission}
+        onPermissionChange={setPermission}
+      />
+
+      <FormItemComponent
+        label="宛先名"
+        isRequired={true}
+        value={deviceName}
+        onChange={setDeviceName}
+        placeholder="ECC太郎"
+      />
     </>
   );
 }
