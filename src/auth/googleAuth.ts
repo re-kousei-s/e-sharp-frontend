@@ -7,15 +7,9 @@ import {
 import { getFirebaseAuth } from '../lib/firebase'
 
 /**
- * Google アカウントでログインする (ポップアップ方式)。
- *
- * Google のアカウント選択画面をポップアップで開き、選んだアカウントでログインする。
- *
- * ボタンを押したときの処理の中で呼ぶこと (それ以外だと、ブラウザにポップアップをブロックされる)。
- *
- * ログイン後のトークンの保持と更新は、Firebase の SDK が行う。
- *
- * ポップアップを閉じた場合やログインに失敗した場合は、エラーを投げる (呼び出し側で処理する)。
+ * Googleログイン関数
+ * 
+ * ボタン押下イベントで呼ぶこと (それ以外だと、ブラウザにポップアップをブロックされる)。
  *
  * @returns ログインしたユーザー
  *
@@ -31,9 +25,7 @@ export async function signInWithGoogle(): Promise<User> {
 }
 
 /**
- * ログアウトする。
- *
- * Firebase の SDK が保持しているログイン状態を破棄する。
+ * Googleログアウト関数
  *
  * @example
  * await signOut()

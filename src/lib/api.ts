@@ -1,6 +1,6 @@
 import { getFirebaseAuth } from './firebase'
 
-/** API のエラーレスポンス (application/problem+json) の中身 */
+/** API のエラーレスポンスの中身 */
 export type ProblemDetail = {
   type: string
   title: string
@@ -10,7 +10,7 @@ export type ProblemDetail = {
 }
 
 /**
- * API がエラー (4xx / 5xx) を返したときに投げるエラー。
+ * API がエラーを返したときに投げるエラー。
  *
  * - status: HTTP ステータス
  * - code: API のエラーコード (例: FLOOR_NOT_FOUND)。取得できない場合は空文字
@@ -47,9 +47,7 @@ function buildUrl(path: string): string {
 }
 
 /**
- * API を呼び出す。
- *
- * 接続先は、環境変数 `VITE_API_BASE_URL` から読む。
+ * API呼び出し(接続先は、環境変数 `VITE_API_BASE_URL` から読む)
  *
  * 認証ありの場合は、送る直前に Firebase の `getIdToken` で最新の ID トークン (JWT) を取得し、
  * `Authorization: Bearer <トークン>` ヘッダで送る。
