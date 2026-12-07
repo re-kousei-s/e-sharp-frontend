@@ -4,10 +4,10 @@ import { image } from '../assets/icons'
 import { signInWithGoogle } from '../auth/googleAuth'
 import styles from './LoginPage.module.css'
 
-// ユーザー自身がポップアップを閉じたときのエラーコード (エラーとして表示しない)
+// ユーザー自身がポップアップを閉じたときのエラーコード
 const CANCELED_CODES = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request']
 
-// ログインに失敗したときに表示するメッセージ
+// ログイン失敗時の表示メッセージ
 function toErrorMessage(error: unknown): string {
   if (error instanceof FirebaseError && error.code === 'auth/popup-blocked') {
     return 'ポップアップがブロックされました。ブラウザの設定で、このサイトのポップアップを許可してください。'
@@ -21,27 +21,28 @@ export default function LoginPage() {
   // ログインしたユーザーの表示名 (ログイン後の画面遷移は未実装のため、ログインできたことの確認用)
   const [loggedInAs, setLoggedInAs] = useState('')
 
+  // 「Google でログイン」ボタンを押したときの処理
   const handleLogin = async () => {
-    setIsLoading(true)
-    setErrorMessage('')
+    setIsLoading(true)  // ログイン処理を開始する
+    setErrorMessage('') // 前回のエラー表示を消す
     try {
-      const user = await signInWithGoogle()
-      setLoggedInAs(user.displayName ?? user.email ?? '')
+      const user = await signInWithGoogle()               // Google のポップアップでログインする
+      setLoggedInAs(user.displayName ?? user.email ?? '') // 成功: ログインユーザー名を保存する
     } catch (error) {
+      // 自分でポップアップを閉じた場合は、何も表示しない
       if (error instanceof FirebaseError && CANCELED_CODES.includes(error.code)) return
-      console.error(error)
-      setErrorMessage(toErrorMessage(error))
+      console.error(error)                    // 詳しい内容は、コンソールに出す
+      setErrorMessage(toErrorMessage(error))  // 失敗: エラーメッセージを表示する
     } finally {
-      setIsLoading(false)
+      setIsLoading(false) // 成功・失敗に関わらずログイン処理を終了する
     }
   }
 
   return (
-    // 全要素を左右中央に揃える
     <div className={styles.page}>
-      {/* ロゴ (画像ファイルは未追加のため、src は未指定) */}
+      {/* ロゴ */}
       <img className={styles.logo} alt="" />
-      {/* 公式ボタンの画像 (元は 180×40)。横幅 319px に合わせて、縦横比を保って拡大する。ポップアップを開いている間は、押せないようにする */}
+      {/* ログインボタン */}
       <button
         type="button"
         className={styles.button}
