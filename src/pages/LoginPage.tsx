@@ -37,8 +37,10 @@ export default function LoginPage() {
   }
 
   return (
-    // 全要素を左右中央に揃える (ボタンの上に、ロゴなどを追加する予定)
+    // 全要素を左右中央に揃える
     <div className={styles.page}>
+      {/* ロゴ (画像ファイルは未追加のため、src は未指定) */}
+      <img className={styles.logo} alt="" />
       {/* 公式ボタンの画像 (元は 180×40)。横幅 319px に合わせて、縦横比を保って拡大する。ポップアップを開いている間は、押せないようにする */}
       <button
         type="button"

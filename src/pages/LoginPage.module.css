@@ -6,6 +6,15 @@
   text-align: center;
 }
 
+/* ロゴ (横 224px / 縦 217px)。上の間隔は 100px、ボタンとの間隔は 142px */
+.logo {
+  display: block;
+  width: 224px;
+  height: 217px;
+  margin-top: 100px;
+  margin-bottom: 142px;
+}
+
 /* 公式ボタンの画像をそのまま押せるボタンにする (ボタンの見た目は打ち消す) */
 .button {
   display: block;
