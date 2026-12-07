@@ -1,7 +1,178 @@
+import { useNavigate } from 'react-router'
+import { image } from '../assets/icons'
+import EventListComponent from '../components/EventListComponent'
+import FooterMenuComponent from '../components/FooterMenuComponent'
+import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
+import GuideTextComponent from '../components/GuideTextComponent'
+import IconComponent from '../components/IconComponent'
+import RoundButtonComponent from '../components/RoundButtonComponent'
 import TitleComponent from '../components/TitleComponent'
+import styles from './HomePage.module.css'
+
+// フッターメニューの項目 (メニューの切り替え処理は未実装)
+const FOOTER_MENUS = [
+  { src: image.rental, label: 'レンタル' },
+  { src: image.event, label: 'イベント' },
+  { src: image.mobile, label: '端末一覧' },
+]
+
+// このページで選択中のフッターメニュー (ラベルで識別)
+const SELECTED_MENU = 'イベント'
+
+// イベントの状態 (GET /events の status)。開催前 / 開催中 / 終了
+type EventStatus = 'NOT_STARTED' | 'ONGOING' | 'ENDED'
+
+// イベント一覧の 1 件分の情報 (GET /events の返り値 EventSummary と同じ形)
+type EventSummary = {
+  id: string
+  name: string
+  iconUrl: string | null
+  status: EventStatus
+  /** このイベントでの自分の役割 */
+  role: 'OWNER' | 'CO_HOST'
+  startedAt: string | null
+  endedAt: string | null
+}
+
+// イベントのカードを押したときの遷移先 (未定のため、仮で /events/{id} にしている)
+const eventPath = (id: string) => `/events/${id}`
+
+// 状態ごとのボタンの表示テキスト
+const STATUS_LABELS: Record<EventStatus, string> = {
+  NOT_STARTED: '開催前',
+  ONGOING: '開催中',
+  ENDED: '終了',
+}
+
+// TODO: API 連携後は、GET /events の返り値に置き換える (返り値に合わせた仮データ)
+const EVENTS: EventSummary[] = [
+  {
+    id: '3f1c9a52-0b7e-4c1d-9d2a-6a1f0e8b7c01',
+    name: 'E展_2026後期',
+    iconUrl: null,
+    status: 'ONGOING',
+    role: 'OWNER',
+    startedAt: '2026-12-07T09:00:00Z',
+    endedAt: null,
+  },
+  {
+    id: '8b2d4e67-5a13-4f0c-8e9b-2c7d1a3f5e02',
+    name: '文化祭 2027',
+    iconUrl: null,
+    status: 'NOT_STARTED',
+    role: 'CO_HOST',
+    startedAt: null,
+    endedAt: null,
+  },
+  {
+    id: 'c47e8f10-92ab-4d36-b5c8-0e1f6a9d3b03',
+    name: 'E展_2026前期',
+    iconUrl: null,
+    status: 'ENDED',
+    role: 'OWNER',
+    startedAt: '2026-06-20T09:00:00Z',
+    endedAt: '2026-06-21T17:00:00Z',
+  },
+]
+
+// ---- API に繋いだ版 (連携時に、上の EVENTS と HomePage 冒頭の `const events = EVENTS` を置き換える) ----
+//
+// 1. ファイル先頭に import を追加する
+//   import { useEffect, useState } from 'react'
+//   import { apiFetch } from '../lib/api'
+//
+// 2. HomePage の冒頭 (`const events = EVENTS` の代わり) に、次を書く
+//   const [events, setEvents] = useState<EventSummary[]>([])
+//   const [isLoading, setIsLoading] = useState(true)
+//   const [errorMessage, setErrorMessage] = useState('')
+//
+//   // 画面を開いたときに、イベント一覧を取得する
+//   useEffect(() => {
+//     let canceled = false // 取得中に画面を離れた場合は、結果を反映しない
+//     apiFetch<EventSummary[]>('/events')
+//       .then((data) => {
+//         if (!canceled) setEvents(data)
+//       })
+//       .catch((error) => {
+//         if (canceled) return
+//         console.error(error) // 詳しい内容は、コンソールに出す
+//         setErrorMessage('イベント一覧の取得に失敗しました。時間をおいて、もう一度お試しください。')
+//       })
+//       .finally(() => {
+//         if (!canceled) setIsLoading(false)
+//       })
+//     return () => {
+//       canceled = true
+//     }
+//   }, [])
+//
+// 3. 一覧の表示部分 (<div className={styles.content}> の中) の前に、取得中・失敗時の表示を足す
+//   {isLoading && <p>読み込み中...</p>}
+//   {errorMessage && <p role="alert">{errorMessage}</p>}
 
 export default function HomePage() {
-  return <>
-    <TitleComponent title="Home" />
-  </>
+  const navigate = useNavigate()
+  const events = EVENTS
+  // 開催中 / それ以外 (開催前・終了) の 2 つに分ける
+  const inProgressEvents = events.filter((event) => event.status === 'ONGOING')
+  const upcomingEvents = events.filter((event) => event.status !== 'ONGOING')
+
+  return (
+    <>
+      {/* ヘッダー: 設定 / イベント追加 (押下処理は未実装) */}
+      <div className={styles.header}>
+        <IconComponent src={image.settings} size="large" onClick={() => {}} aria-label="設定" />
+        <RoundButtonComponent src={image.add} aria-label="イベントを追加" />
+      </div>
+
+      <TitleComponent title="イベント一覧" />
+      <GuideTextComponent text="開催中のイベントの確認や、イベント追加ができます" />
+
+      <div className={styles.content}>
+        {/* 開催中のイベント一覧 (0 件のときは表示しない) */}
+        {inProgressEvents.length > 0 && (
+          <div className={styles.list}>
+            {inProgressEvents.map((event) => (
+              <EventListComponent
+                key={event.id}
+                inProgress
+                title={event.name}
+                buttonLabel={STATUS_LABELS[event.status]}
+                onClick={() => navigate(eventPath(event.id))}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* 開催前のイベント一覧 (0 件のときは見出しごと表示しない) */}
+        {upcomingEvents.length > 0 && (
+          <>
+            <p className={styles.upcomingHeading}>開催前のイベント</p>
+            <div className={styles.list}>
+              {upcomingEvents.map((event) => (
+                <EventListComponent
+                  key={event.id}
+                  inProgress={false}
+                  title={event.name}
+                  buttonLabel={STATUS_LABELS[event.status]}
+                  onClick={() => navigate(eventPath(event.id))}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      <FooterMenuComponent>
+        {FOOTER_MENUS.map((menu) => (
+          <FooterMenuItemComponent
+            key={menu.label}
+            src={menu.src}
+            label={menu.label}
+            selected={menu.label === SELECTED_MENU}
+          />
+        ))}
+      </FooterMenuComponent>
+    </>
+  )
 }

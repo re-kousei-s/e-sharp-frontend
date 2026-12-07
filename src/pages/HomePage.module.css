@@ -1,0 +1,32 @@
+/* 設定アイコンと追加ボタンを左右に配置する */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 下余白は、固定表示のフッター (77px) に隠れないための確保分 */
+.content {
+  padding-bottom: 89px;
+}
+
+/* イベントカードを縦に並べる */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* 「開催前のイベント」の見出し (文字色: title / bold / 16px)。開催中がないときの上の間隔は 12px */
+.upcomingHeading {
+  margin: 12px 0 0;
+  color: var(--color-title);
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* 開催中の一覧があるときは、その一覧との間隔を 48px にする */
+.list + .upcomingHeading {
+  margin-top: 48px;
+}

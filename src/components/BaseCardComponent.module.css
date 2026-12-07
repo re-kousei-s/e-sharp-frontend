@@ -16,6 +16,11 @@
   box-shadow: var(--card-shadow);
 }
 
+/* カード全体が押せるとき */
+.clickable {
+  cursor: pointer;
+}
+
 /* 背景色: サブカラー */
 .sub {
   background-color: var(--color-sub);
