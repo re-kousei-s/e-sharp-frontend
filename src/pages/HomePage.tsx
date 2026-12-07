@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router'
 import { image } from '../assets/icons'
 import EventListComponent from '../components/EventListComponent'
 import FooterMenuComponent from '../components/FooterMenuComponent'
@@ -32,6 +33,9 @@ type EventSummary = {
   startedAt: string | null
   endedAt: string | null
 }
+
+// イベントのカードを押したときの遷移先 (未定のため、仮で /events/{id} にしている)
+const eventPath = (id: string) => `/events/${id}`
 
 // 状態ごとのボタンの表示テキスト
 const STATUS_LABELS: Record<EventStatus, string> = {
@@ -107,6 +111,7 @@ const EVENTS: EventSummary[] = [
 //   {errorMessage && <p role="alert">{errorMessage}</p>}
 
 export default function HomePage() {
+  const navigate = useNavigate()
   const events = EVENTS
   // 開催中 / それ以外 (開催前・終了) の 2 つに分ける
   const inProgressEvents = events.filter((event) => event.status === 'ONGOING')
@@ -133,6 +138,7 @@ export default function HomePage() {
                 inProgress
                 title={event.name}
                 buttonLabel={STATUS_LABELS[event.status]}
+                onClick={() => navigate(eventPath(event.id))}
               />
             ))}
           </div>
@@ -149,6 +155,7 @@ export default function HomePage() {
                   inProgress={false}
                   title={event.name}
                   buttonLabel={STATUS_LABELS[event.status]}
+                  onClick={() => navigate(eventPath(event.id))}
                 />
               ))}
             </div>
