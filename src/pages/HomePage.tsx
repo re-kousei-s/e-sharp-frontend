@@ -1,6 +1,7 @@
-import { useNavigate } from 'react-router'
+// import { useNavigate } from 'react-router'
 import { image } from '../assets/icons'
 import EventListComponent from '../components/EventListComponent'
+import { EVENT_STATUSES, type EventStatus } from '../components/eventStatuses'
 import FooterMenuComponent from '../components/FooterMenuComponent'
 import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
 import GuideTextComponent from '../components/GuideTextComponent'
@@ -19,9 +20,6 @@ const FOOTER_MENUS = [
 // このページで選択中のフッターメニュー (ラベルで識別)
 const SELECTED_MENU = 'イベント'
 
-// イベントの状態 (GET /events の status)。開催前 / 開催中 / 終了
-type EventStatus = 'NOT_STARTED' | 'ONGOING' | 'ENDED'
-
 // イベント一覧の 1 件分の情報 (GET /events の返り値 EventSummary と同じ形)
 type EventSummary = {
   id: string
@@ -34,15 +32,8 @@ type EventSummary = {
   endedAt: string | null
 }
 
-// イベントのカードを押したときの遷移先 (未定のため、仮で /events/{id} にしている)
-const eventPath = (id: string) => `/events/${id}`
-
-// 状態ごとのボタンの表示テキスト
-const STATUS_LABELS: Record<EventStatus, string> = {
-  NOT_STARTED: '開催前',
-  ONGOING: '開催中',
-  ENDED: '終了',
-}
+// イベントのカードを押したときの遷移先
+// const eventPath = (id: string) => `/events/${id}/dashboard`
 
 // TODO: API 連携後は、GET /events の返り値に置き換える (返り値に合わせた仮データ)
 const EVENTS: EventSummary[] = [
@@ -111,7 +102,7 @@ const EVENTS: EventSummary[] = [
 //   {errorMessage && <p role="alert">{errorMessage}</p>}
 
 export default function HomePage() {
-  const navigate = useNavigate()
+  // const navigate = useNavigate()
   const events = EVENTS
   // 開催中 / それ以外 (開催前・終了) の 2 つに分ける
   const inProgressEvents = events.filter((event) => event.status === 'ONGOING')
@@ -121,15 +112,21 @@ export default function HomePage() {
     <>
       {/* ヘッダー: 設定 / イベント追加 (押下処理は未実装) */}
       <div className={styles.header}>
-        <IconComponent src={image.settings} size="large" onClick={() => {}} aria-label="設定" />
-        <RoundButtonComponent src={image.add} aria-label="イベントを追加" />
+        <IconComponent src={image.settings} size="large" aria-label="設定"
+          // TODO: 設定画面作成時に遷移処理コメント外す・アラート削除
+          onClick={() => { alert('設定画面へ') /* navigate("/setting") */ }}
+        />
+        <RoundButtonComponent src={image.add} aria-label="イベントを追加"
+          // TODO: イベント新規作成画面作成時にコメント外す・アラート削除
+          onClick={() => { alert('イベント新規作成画面へ') /* navigate('') */} }
+        />
       </div>
 
       <TitleComponent title="イベント一覧" />
       <GuideTextComponent text="開催中のイベントの確認や、イベント追加ができます" />
 
       <div className={styles.content}>
-        {/* 開催中のイベント一覧 (0 件のときは表示しない) */}
+        {/* 開催中のイベント一覧*/}
         {inProgressEvents.length > 0 && (
           <div className={styles.list}>
             {inProgressEvents.map((event) => (
@@ -137,14 +134,16 @@ export default function HomePage() {
                 key={event.id}
                 inProgress
                 title={event.name}
-                buttonLabel={STATUS_LABELS[event.status]}
-                onClick={() => navigate(eventPath(event.id))}
+                buttonLabel={EVENT_STATUSES[event.status].label}
+                // TODO: それぞれの押下処理先実装時に置き換え
+                onClick={() => {alert('イベントダッシュボード画面へ')}/* navigate(eventPath(event.id))*/ }
+                onButtonClick={() => {alert('状態変更ダイアログ展開')} /* openDialog() */}
               />
             ))}
           </div>
         )}
 
-        {/* 開催前のイベント一覧 (0 件のときは見出しごと表示しない) */}
+        {/* 開催前のイベント一覧*/}
         {upcomingEvents.length > 0 && (
           <>
             <p className={styles.upcomingHeading}>開催前のイベント</p>
@@ -154,9 +153,12 @@ export default function HomePage() {
                   key={event.id}
                   inProgress={false}
                   title={event.name}
-                  buttonLabel={STATUS_LABELS[event.status]}
-                  onClick={() => navigate(eventPath(event.id))}
+                  buttonLabel={EVENT_STATUSES[event.status].label}
+                  // TODO: それぞれの押下処理先実装時に置き換え
+                  onClick={() => {alert('イベントダッシュボード画面へ')}/* navigate(eventPath(event.id))*/ }
+                  onButtonClick={() => {alert('状態変更ダイアログ展開')} /* openDialog() */}
                 />
+
               ))}
             </div>
           </>
