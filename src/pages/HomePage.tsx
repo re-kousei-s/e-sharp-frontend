@@ -1,4 +1,4 @@
-// import { useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { image } from '../assets/icons'
 import EventListComponent from '../components/EventListComponent'
 import { EVENT_STATUSES, type EventStatus } from '../components/eventStatuses'
@@ -33,7 +33,7 @@ type EventSummary = {
 }
 
 // イベントのカードを押したときの遷移先
-// const eventPath = (id: string) => `/events/${id}/dashboard`
+const eventPath = (id: string) => `/events/${id}/dashboard`
 
 // TODO: API 連携後は、GET /events の返り値に置き換える (返り値に合わせた仮データ)
 const EVENTS: EventSummary[] = [
@@ -102,7 +102,7 @@ const EVENTS: EventSummary[] = [
 //   {errorMessage && <p role="alert">{errorMessage}</p>}
 
 export default function HomePage() {
-  // const navigate = useNavigate()
+  const navigate = useNavigate()
   const events = EVENTS
   // 開催中 / それ以外 (開催前・終了) の 2 つに分ける
   const inProgressEvents = events.filter((event) => event.status === 'ONGOING')
@@ -136,7 +136,7 @@ export default function HomePage() {
                 title={event.name}
                 buttonLabel={EVENT_STATUSES[event.status].label}
                 // TODO: それぞれの押下処理先実装時に置き換え
-                onClick={() => {alert('イベントダッシュボード画面へ')}/* navigate(eventPath(event.id))*/ }
+                onClick={() => { navigate(eventPath(event.id)) }}
                 onButtonClick={() => {alert('状態変更ダイアログ展開')} /* openDialog() */}
               />
             ))}
