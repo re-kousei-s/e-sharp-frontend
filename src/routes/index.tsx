@@ -8,6 +8,7 @@ import TestHPage from '../pages/TestHPage'
 
 // アプリ全体のルート定義
 // ページを追加するときは children に { path: 'xxx', element: <XxxPage /> } を追加する
+// TODO: ログイン有無による遷移制御(ゲストが見る画面は除外・画面毎に権限制御がいいのではないか)
 export const router = createBrowserRouter([
   {
     path: '/',

@@ -1,8 +1,12 @@
 import { useState } from 'react'
 import { FirebaseError } from 'firebase/app'
+import { useNavigate } from 'react-router'
 import { image } from '../assets/icons'
 import { signInWithGoogle } from '../auth/googleAuth'
 import styles from './LoginPage.module.css'
+
+// ログイン成功後の遷移先 (未定のため、仮でホームにしている)
+const AFTER_LOGIN_PATH = '/'
 
 // ユーザー自身がポップアップを閉じたときのエラーコード
 const CANCELED_CODES = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request']
@@ -18,16 +22,15 @@ function toErrorMessage(error: unknown): string {
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
-  // ログインしたユーザーの表示名 (ログイン後の画面遷移は未実装のため、ログインできたことの確認用)
-  const [loggedInAs, setLoggedInAs] = useState('')
+  const navigate = useNavigate()
 
   // 「Google でログイン」ボタンを押したときの処理
   const handleLogin = async () => {
     setIsLoading(true)  // ログイン処理を開始する
     setErrorMessage('') // 前回のエラー表示を消す
     try {
-      const user = await signInWithGoogle()               // Google のポップアップでログインする
-      setLoggedInAs(user.displayName ?? user.email ?? '') // 成功: ログインユーザー名を保存する
+      await signInWithGoogle()                             // Google のポップアップでログインする
+      navigate(AFTER_LOGIN_PATH, { replace: true })        // 成功: 遷移する (戻るボタンでログイン画面に戻らないように、履歴を置き換える)
     } catch (error) {
       // 自分でポップアップを閉じた場合は、何も表示しない
       if (error instanceof FirebaseError && CANCELED_CODES.includes(error.code)) return
@@ -56,7 +59,6 @@ export default function LoginPage() {
           {errorMessage}
         </p>
       )}
-      {loggedInAs && <p role="status">ログインしました: {loggedInAs}</p>}
     </div>
   )
 }
