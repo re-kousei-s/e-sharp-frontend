@@ -12,6 +12,7 @@ import FooterMenuItemComponent from "../components/FooterMenuItemComponent";
 export default function EventCreatePage() {
   const [eventName, setEventName] = useState("");
 
+  const [floors, setFloors] = useState<{ id: number; name: string }[]>([]);
   return (
     <>
       <div className={styles.page}>
@@ -24,6 +25,7 @@ export default function EventCreatePage() {
             <GuideTextComponent text="１.イベント名を入力してください（アイコン画像）" />
           </div>
 
+          {/*フロア追加*/}
           <NameInputComponent
             target="event"
             value={eventName}
@@ -37,7 +39,11 @@ export default function EventCreatePage() {
 
           {/*フロア追加ボタン*/}
           <div className={styles.floorAddButton}>
-            <ButtonBaseComponent>
+            <ButtonBaseComponent
+              onClick={() => {
+                setFloors((prev) => [...prev, { id: Date.now(), name: "" }]);
+              }}
+            >
               <IconComponent src={image.add} color="white" size="medium" />
               フロア追加
             </ButtonBaseComponent>
@@ -49,6 +55,31 @@ export default function EventCreatePage() {
           <div className={styles.guid}>
             <GuideTextComponent text="３.階層/ブース名を入力してください" />
           </div>
+
+          {/*新規フロア*/}
+          {floors.map((floor) => (
+            <div className={styles.newFloors}>
+              <NameInputComponent
+                key={floor.id}
+                target="floor"
+                value={floor.name}
+                onChange={(e) => {
+                  setFloors((prev) =>
+                    prev.map((item) =>
+                      item.id === floor.id
+                        ? { ...item, name: e.target.value }
+                        : item,
+                    ),
+                  );
+                }}
+                onCancel={() => {
+                  setFloors((prev) =>
+                    prev.filter((item) => item.id !== floor.id),
+                  );
+                }}
+              />
+            </div>
+          ))}
 
           <div className={styles.nextButton}>
             <ButtonBaseComponent fontSize={20}>

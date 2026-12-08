@@ -33,3 +33,7 @@
     background-color: var(--color-main);
     margin: 0 auto;
 }
+
+.newFloors {
+    padding: 6.5px 0;
+}
