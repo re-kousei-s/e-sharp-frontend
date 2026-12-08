@@ -2,23 +2,12 @@ import { useNavigate } from 'react-router'
 import { image } from '../assets/icons'
 import EventListComponent from '../components/EventListComponent'
 import { EVENT_STATUSES, type EventStatus } from '../components/eventStatuses'
-import FooterMenuComponent from '../components/FooterMenuComponent'
-import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
+import FooterComponent from '../components/FooterComponent'
 import GuideTextComponent from '../components/GuideTextComponent'
 import IconComponent from '../components/IconComponent'
 import RoundButtonComponent from '../components/RoundButtonComponent'
 import TitleComponent from '../components/TitleComponent'
 import styles from './HomePage.module.css'
-
-// フッターメニューの項目 (メニューの切り替え処理は未実装)
-const FOOTER_MENUS = [
-  { src: image.rental, label: 'レンタル' },
-  { src: image.event, label: 'イベント' },
-  { src: image.mobile, label: '端末一覧' },
-]
-
-// このページで選択中のフッターメニュー (ラベルで識別)
-const SELECTED_MENU = 'イベント'
 
 // イベント一覧の 1 件分の情報 (GET /events の返り値 EventSummary と同じ形)
 type EventSummary = {
@@ -165,16 +154,7 @@ export default function HomePage() {
         )}
       </div>
 
-      <FooterMenuComponent>
-        {FOOTER_MENUS.map((menu) => (
-          <FooterMenuItemComponent
-            key={menu.label}
-            src={menu.src}
-            label={menu.label}
-            selected={menu.label === SELECTED_MENU}
-          />
-        ))}
-      </FooterMenuComponent>
+      <FooterComponent />
     </>
   )
 }
