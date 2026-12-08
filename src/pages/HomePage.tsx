@@ -125,7 +125,7 @@ export default function HomePage() {
                 title={event.name}
                 buttonLabel={EVENT_STATUSES[event.status].label}
                 // TODO: それぞれの押下処理先実装時に置き換え
-                onClick={() => { navigate(eventPath(event.id)) }}
+                onClick={() => { navigate(eventPath(event.id), { state: { eventName: event.name } }) }}
                 onButtonClick={() => {alert('状態変更ダイアログ展開')} /* openDialog() */}
               />
             ))}
@@ -144,7 +144,7 @@ export default function HomePage() {
                   title={event.name}
                   buttonLabel={EVENT_STATUSES[event.status].label}
                   // TODO: それぞれの押下処理先実装時に置き換え
-                  onClick={() => {alert('イベントダッシュボード画面へ')}/* navigate(eventPath(event.id))*/ }
+                  onClick={() => {alert('イベントダッシュボード画面へ')}/* navigate(eventPath(event.id), { state: { eventName: event.name } }) */ }
                   onButtonClick={() => {alert('状態変更ダイアログ展開')} /* openDialog() */}
                 />
 
