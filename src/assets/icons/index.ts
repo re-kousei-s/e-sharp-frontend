@@ -4,6 +4,7 @@
 import account from './account.svg'
 import addPerson from './add-person.svg'
 import addPhoto from './add-photo.svg'
+import addQr from './add-qr.svg'
 import add from './add.svg'
 import arrowDown from './arrow-down.svg'
 import arrowLeft from './arrow-left.svg'
@@ -32,6 +33,7 @@ export const image = {
   account,
   addPerson,
   addPhoto,
+  addQr,
   add,
   arrowDown,
   arrowLeft,
