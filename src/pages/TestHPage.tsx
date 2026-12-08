@@ -5,19 +5,12 @@ import CounterComponent from '../components/CounterComponent'
 import EventListComponent from '../components/EventListComponent'
 import CongestionStateComponent from '../components/CongestionStateComponent'
 import FloorInfoComponent from '../components/FloorInfoComponent'
-import FooterMenuComponent from '../components/FooterMenuComponent'
-import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
+import FooterComponent from '../components/FooterComponent'
 import GuideTextComponent from '../components/GuideTextComponent'
 import IconComponent from '../components/IconComponent'
 import NameInputComponent from '../components/NameInputComponent'
 import RoundButtonComponent from '../components/RoundButtonComponent'
 import TitleComponent from '../components/TitleComponent'
-
-const footerMenus = [
-  { src: image.rental, label: 'レンタル' },
-  { src: image.event, label: 'イベント' },
-  { src: image.mobile, label: '端末一覧' },
-]
 
 // FloorInfoComponent の試し置き用の端末一覧 (10% 以下の表示の境目と、長い端末名を含む)
 const testDevices = [
@@ -30,8 +23,6 @@ const testDevices = [
 ]
 
 export default function TestHPage() {
-  // 選択中のフッターメニュー (ラベルで識別)。メニューの切り替え処理は未実装
-  const selectedMenu = 'イベント'
   // NameInputComponent の試し置き用の入力値
   const [eventName, setEventName] = useState('')
   const [floorName, setFloorName] = useState('')
@@ -109,16 +100,7 @@ export default function TestHPage() {
         <EventListComponent inProgress title="開催中のイベント" buttonLabel="開催中" />
         <EventListComponent inProgress={false} title="イベント名〇〇〇〇〇〇〇〇〇〇" buttonLabel="終了" />
       </div>
-      <FooterMenuComponent>
-        {footerMenus.map((menu) => (
-          <FooterMenuItemComponent
-            key={menu.label}
-            src={menu.src}
-            label={menu.label}
-            selected={menu.label === selectedMenu}
-          />
-        ))}
-      </FooterMenuComponent>
+      <FooterComponent />
     </>
   )
 }

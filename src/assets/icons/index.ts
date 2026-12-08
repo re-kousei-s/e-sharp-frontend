@@ -16,6 +16,7 @@ import close from './close.svg'
 import copy from './copy.svg'
 import deleteIcon from './delete.svg'
 import draw from './draw.svg'
+import edit from './edit.svg'
 import event from './event.svg'
 import expand from './expand.svg'
 import footerTab from './footer-tab.svg'
@@ -43,6 +44,7 @@ export const image = {
   copy,
   delete: deleteIcon,
   draw,
+  edit,
   event,
   expand,
   footerTab,

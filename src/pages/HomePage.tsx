@@ -1,24 +1,13 @@
-// import { useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { image } from '../assets/icons'
 import EventListComponent from '../components/EventListComponent'
 import { EVENT_STATUSES, type EventStatus } from '../components/eventStatuses'
-import FooterMenuComponent from '../components/FooterMenuComponent'
-import FooterMenuItemComponent from '../components/FooterMenuItemComponent'
+import FooterComponent from '../components/FooterComponent'
 import GuideTextComponent from '../components/GuideTextComponent'
 import IconComponent from '../components/IconComponent'
 import RoundButtonComponent from '../components/RoundButtonComponent'
 import TitleComponent from '../components/TitleComponent'
 import styles from './HomePage.module.css'
-
-// フッターメニューの項目 (メニューの切り替え処理は未実装)
-const FOOTER_MENUS = [
-  { src: image.rental, label: 'レンタル' },
-  { src: image.event, label: 'イベント' },
-  { src: image.mobile, label: '端末一覧' },
-]
-
-// このページで選択中のフッターメニュー (ラベルで識別)
-const SELECTED_MENU = 'イベント'
 
 // イベント一覧の 1 件分の情報 (GET /events の返り値 EventSummary と同じ形)
 type EventSummary = {
@@ -33,7 +22,7 @@ type EventSummary = {
 }
 
 // イベントのカードを押したときの遷移先
-// const eventPath = (id: string) => `/events/${id}/dashboard`
+const eventPath = (id: string) => `/events/${id}/dashboard`
 
 // TODO: API 連携後は、GET /events の返り値に置き換える (返り値に合わせた仮データ)
 const EVENTS: EventSummary[] = [
@@ -102,7 +91,7 @@ const EVENTS: EventSummary[] = [
 //   {errorMessage && <p role="alert">{errorMessage}</p>}
 
 export default function HomePage() {
-  // const navigate = useNavigate()
+  const navigate = useNavigate()
   const events = EVENTS
   // 開催中 / それ以外 (開催前・終了) の 2 つに分ける
   const inProgressEvents = events.filter((event) => event.status === 'ONGOING')
@@ -136,7 +125,7 @@ export default function HomePage() {
                 title={event.name}
                 buttonLabel={EVENT_STATUSES[event.status].label}
                 // TODO: それぞれの押下処理先実装時に置き換え
-                onClick={() => {alert('イベントダッシュボード画面へ')}/* navigate(eventPath(event.id))*/ }
+                onClick={() => { navigate(eventPath(event.id)) }}
                 onButtonClick={() => {alert('状態変更ダイアログ展開')} /* openDialog() */}
               />
             ))}
@@ -165,16 +154,7 @@ export default function HomePage() {
         )}
       </div>
 
-      <FooterMenuComponent>
-        {FOOTER_MENUS.map((menu) => (
-          <FooterMenuItemComponent
-            key={menu.label}
-            src={menu.src}
-            label={menu.label}
-            selected={menu.label === SELECTED_MENU}
-          />
-        ))}
-      </FooterMenuComponent>
+      <FooterComponent />
     </>
   )
 }

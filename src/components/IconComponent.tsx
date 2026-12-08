@@ -2,9 +2,10 @@ import type { CSSProperties, MouseEventHandler } from 'react'
 import { ICON_COLORS, type IconColor } from './iconColors'
 import styles from './IconComponent.module.css'
 
-export type IconSize = 'small' | 'medium' | 'large'
+export type IconSize = 'mini' | 'small' | 'medium' | 'large'
 
 const ICON_SIZES: Record<IconSize, number> = {
+  mini: 20,
   small: 24,
   medium: 29,
   large: 39,
@@ -20,7 +21,7 @@ type Props = {
    */
   color?: IconColor
   /** サイズ
-   * small(24px) / medium(29px) / large(39px: デフォルト)、または任意の数値 (px)
+   * mini(20px) / small(24px) / medium(29px) / large(39px: デフォルト)、または任意の数値 (px)
    */
   size?: IconSize | number
 } & (
@@ -46,7 +47,7 @@ type Props = {
  *   - 共通定義カラー: `sub` (デフォルト) / `main` / `text` / `title`
  *   - 混雑状況カラー: `low` / `moderate` / `high`
  *   - その他: `gray`(#A5A5A5) / `cancel`(#B36464) / `white`(#FFF)
- * - size?: `small` | `medium` | `large` | 任意の数字
+ * - size?: `mini` | `small` | `medium` | `large` | 任意の数字
  * - onClick?: MouseEventHandler<HTMLButtonElement>
  * - aria-label?: string (onClick を指定する場合は必須)
  *
