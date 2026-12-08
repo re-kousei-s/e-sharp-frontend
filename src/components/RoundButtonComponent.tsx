@@ -20,7 +20,7 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> 
       type?: undefined
       /** 中央に表示するアイコンの svg (image.~~で定義) */
       src: string
-      /** アイコンのサイズ。`small` (24px) / `medium` (29px) / `large` (39px)。省略時は `small` */
+      /** アイコンのサイズ。`mini` (20px) / `small` (24px) / `medium` (29px) / `large` (39px)。省略時は `small` */
       iconSize?: IconSize
     }
   | {
@@ -47,7 +47,7 @@ type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> 
  * 引数:
  * - type?: `inc` | `dec`
  * - src: string (type を指定しない場合は必須)
- * - iconSize?: 'small' | 'medium' | 'large' (type を指定しない場合のみ)
+ * - iconSize?: 'mini' | 'small' | 'medium' | 'large' (type を指定しない場合のみ)
  * - aria-label(概要): string
  * - その他の button 属性: ButtonHTMLAttributes<HTMLButtonElement> (children, type を除く)
  *
