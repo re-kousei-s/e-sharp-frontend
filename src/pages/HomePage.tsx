@@ -160,7 +160,7 @@ export default function HomePage() {
 
       <FooterComponent />
 
-      {/* 状態変更ダイアログ (フッターより手前に表示するため、最後に置く) */}
+      {/* 状態変更ダイアログ */}
       {statusDialogEvent && (
         <DialogComponent
           type="eventState"
