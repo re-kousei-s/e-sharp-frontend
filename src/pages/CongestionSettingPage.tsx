@@ -3,6 +3,7 @@ import styles from "./CongestionSettingPage.module.css";
 import BaseCardComponent from "../components/BaseCardComponent";
 import GuideTextComponent from "../components/GuideTextComponent";
 import TitleComponent from "../components/TitleComponent";
+import FooterComponent from "../components/FooterComponent";
 
 export default function CongestionSettingPage() {
   const [activeTab, setActiveTab] = useState<"人数" | "割合">("人数");
@@ -47,6 +48,8 @@ export default function CongestionSettingPage() {
           <div>割合で定義するUI</div>
         )}
       </div>
+      
+      <FooterComponent />
     </div>
   );
 }
