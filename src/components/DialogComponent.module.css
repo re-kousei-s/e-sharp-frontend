@@ -1,0 +1,56 @@
+/* 上の余白は、右上の閉じるボタンと重ならないようにするため */
+.content {
+  padding: 24px 16px 16px;
+  color: var(--color-title);
+  text-align: center;
+}
+
+.heading {
+  color: var(--color-title);
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.eventName {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 224px;
+  height: 43px;
+  margin: 12px auto 0;
+  border-radius: 10px;
+  background-color: #EFEFF0;
+  color: #555555;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.eventNameText {
+  overflow: hidden;
+  padding: 0 8px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* イベント名の欄の下の説明文 (横幅は欄に合わせる) */
+.note {
+  width: 224px;
+  margin: 8px auto 0;
+  color: #585858;
+  font-size: 10px;
+  text-align: left;
+}
+
+/* 削除ダイアログの説明文 */
+.deleteNote {
+  color: #B96666;
+}
+
+/* 下部のボタン (ダイアログの下端から 12px) */
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-bottom: 12px;
+}

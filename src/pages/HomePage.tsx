@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { image } from '../assets/icons'
+import DialogComponent from '../components/DialogComponent'
 import EventListComponent from '../components/EventListComponent'
 import { EVENT_STATUSES, type EventStatus } from '../components/eventStatuses'
 import FooterComponent from '../components/FooterComponent'
@@ -57,7 +59,7 @@ const EVENTS: EventSummary[] = [
 
 // ---- API に繋いだ版 (連携時に、上の EVENTS と HomePage 冒頭の `const events = EVENTS` を置き換える) ----
 //
-// 1. ファイル先頭に import を追加する
+// 1. ファイル先頭の react の import に useEffect を足し、apiFetch の import を追加する
 //   import { useEffect, useState } from 'react'
 //   import { apiFetch } from '../lib/api'
 //
@@ -93,6 +95,8 @@ const EVENTS: EventSummary[] = [
 export default function HomePage() {
   const navigate = useNavigate()
   const events = EVENTS
+  // 状態変更ダイアログの対象イベント (null の間はダイアログを閉じている)
+  const [statusDialogEvent, setStatusDialogEvent] = useState<EventSummary | null>(null)
   // 開催中 / それ以外 (開催前・終了) の 2 つに分ける
   const inProgressEvents = events.filter((event) => event.status === 'ONGOING')
   const upcomingEvents = events.filter((event) => event.status !== 'ONGOING')
@@ -126,7 +130,7 @@ export default function HomePage() {
                 buttonLabel={EVENT_STATUSES[event.status].label}
                 // TODO: それぞれの押下処理先実装時に置き換え
                 onClick={() => { navigate(eventPath(event.id), { state: { eventName: event.name } }) }}
-                onButtonClick={() => {alert('状態変更ダイアログ展開')} /* openDialog() */}
+                onButtonClick={() => { setStatusDialogEvent(event) }}
               />
             ))}
           </div>
@@ -145,7 +149,7 @@ export default function HomePage() {
                   buttonLabel={EVENT_STATUSES[event.status].label}
                   // TODO: それぞれの押下処理先実装時に置き換え
                   onClick={() => {alert('イベントダッシュボード画面へ')}/* navigate(eventPath(event.id), { state: { eventName: event.name } }) */ }
-                  onButtonClick={() => {alert('状態変更ダイアログ展開')} /* openDialog() */}
+                  onButtonClick={() => { setStatusDialogEvent(event) }}
                 />
 
               ))}
@@ -155,6 +159,18 @@ export default function HomePage() {
       </div>
 
       <FooterComponent />
+
+      {/* 状態変更ダイアログ (フッターより手前に表示するため、最後に置く) */}
+      {statusDialogEvent && (
+        <DialogComponent
+          type="eventState"
+          eventStatus={statusDialogEvent.status}
+          eventName={statusDialogEvent.name}
+          onClose={() => { setStatusDialogEvent(null) }}
+          // TODO: 状態変更の API 実装時に置き換え
+          onConfirm={() => { alert('イベント状態の変更を実行') }}
+        />
+      )}
     </>
   )
 }
