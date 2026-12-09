@@ -1,7 +1,11 @@
 import type { ButtonHTMLAttributes } from 'react'
 import styles from './ButtonBaseComponent.module.css'
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
+type Props = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'> & {
+  /** 色の種類。`default` (サブカラー) / `cancel` (キャンセル) / `delete` (削除)。省略時は `default` */
+  type?: 'default' | 'cancel' | 'delete'
+  /** ダイアログ内で使うかどうか。true の場合は太字にしない。省略時は false */
+  isDialog?: boolean
   /** 文字サイズ (px)。`16` / `20`。省略時は `16` */
   fontSize?: 16 | 20
   /** 横幅。`fit` (中身に合わせる) / `full` (親の描画可能領域いっぱい) / 任意の数値 (px)。省略時は `fit` */
@@ -17,10 +21,12 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
  *
  * 引数:
  * - children?: ReactNode
+ * - type?: 'default' | 'cancel' | 'delete'
+ * - isDialog?: boolean
  * - fontSize?: 16 | 20
  * - width?: 'fit' | 'full' | number
  * - height?: number
- * - その他の button 属性: ButtonHTMLAttributes<HTMLButtonElement>
+ * - その他の button 属性: ButtonHTMLAttributes<HTMLButtonElement> (type を除く)
  *
  * @example
  * <ButtonBaseComponent onClick={クリックイベント}>ボタンの文字</ButtonBaseComponent>
@@ -30,8 +36,11 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
  * </ButtonBaseComponent>
  * <ButtonBaseComponent width="full">横幅いっぱいのボタン</ButtonBaseComponent>
  * <ButtonBaseComponent width={横幅px} height={高さpx}>サイズ指定のボタン</ButtonBaseComponent>
+ * <ButtonBaseComponent type="cancel" isDialog>キャンセル</ButtonBaseComponent>
  */
 export default function ButtonBaseComponent({
+  type = 'default',
+  isDialog = false,
   fontSize = 16,
   width = 'fit',
   height,
@@ -46,6 +55,8 @@ export default function ButtonBaseComponent({
     styles.button,
     styles[`font${fontSize}`],
     !isNumberWidth && styles[width],
+    type !== 'default' && styles[type],
+    isDialog && styles.dialog,
     className,
   ]
     .filter(Boolean)
@@ -57,7 +68,7 @@ export default function ButtonBaseComponent({
   }
 
   return (
-    <button type="button" {...rest} className={buttonClassName} style={buttonStyle}>
+    <button {...rest} type="button" className={buttonClassName} style={buttonStyle}>
       {children}
     </button>
   )
