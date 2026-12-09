@@ -1,4 +1,6 @@
 .dialogOverlay {
+    /* フッターなどの固定配置の部品より手前に表示する */
+    z-index: 100;
     position: fixed;
     inset: 0;
     display: flex;
