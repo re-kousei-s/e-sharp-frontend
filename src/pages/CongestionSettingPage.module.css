@@ -1,0 +1,63 @@
+.page {
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.floorCard {
+    display: flex;
+    justify-content: center;
+}
+
+.cardText {
+    font-size: 16px;
+    font-weight: 600;
+    padding-left: 10px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 19px;
+    margin-top: 16px;
+}
+
+.tab,
+.active {
+    width: 170px;
+    padding: 12px 33px;
+    border: 0.5px solid #C4D4FF;
+    border-radius: 10px 10px 0 0;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tab {
+    color: white;
+    background-color: var(--color-sub);
+}
+
+.active {
+    position: relative;
+    color: var(--color-sub);
+    background-color: white;
+}
+
+.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: #638EB3;
+    border-radius: 5px 5px 0 0;
+}
+
+.tabContent {
+    margin: 0 auto;
+    width: 359px;   
+    border: 0.5px solid #C4D4FF;
+}
