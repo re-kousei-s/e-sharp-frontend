@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { ApiError, apiFetch } from '../lib/api'
 import ButtonBaseComponent from './ButtonBaseComponent'
+import CongestionStateComponent from './CongestionStateComponent'
+import { CONGESTION_STATES, type CongestionState } from './congestionStates'
 import DialogBaseComponent from './DialogBaseComponent'
 import type { EventStatus } from './eventStatuses'
 import PasscodeInputComponent from './PasscodeInputComponent'
@@ -11,6 +13,7 @@ type ContentProps = {
   eventStatus?: EventStatus
   eventName?: string
   onPasswordChange: (password: string) => void
+  onSelectState?: (state: CongestionState) => void
 }
 
 // イベント名の表示欄 (長い名前は末尾を省略する)
@@ -44,9 +47,13 @@ const CONTENTS = {
 
   // ---- イベントダッシュボード画面 ----
   // 混雑状況変更
-  congestion: () => <>
-    <p className={styles.heading}>混雑状況の変更</p>
-  </>,
+  congestion: ({ onSelectState }) => (
+    <div className={styles.stateList}>
+      {(Object.keys(CONGESTION_STATES) as CongestionState[]).map((state) => (
+        <CongestionStateComponent key={state} state={state} onClick={() => { onSelectState?.(state) }} />
+      ))}
+    </div>
+  ),
   // スタッフ人数変更
   staff: () => <>
     <p className={styles.heading}>スタッフ人数の変更</p>
@@ -95,6 +102,8 @@ type Props = {
   onClose: () => void
   /** 実行ボタンで呼んだ API が成功したときの処理。対象イベントの ID を受け取る */
   onConfirm?: (eventId: string) => void
+  /** `congestion` で混雑状況を押したときの処理。選んだ状況を受け取る */
+  onSelectState?: (state: CongestionState) => void
 }
 
 /**
@@ -107,12 +116,13 @@ type Props = {
  * - eventId?: string
  * - onClose: () => void
  * - onConfirm?: (eventId: string) => void
+ * - onSelectState?: (state: CongestionState) => void
  *
  * @example
  * <DialogComponent type="eventState" eventStatus="ONGOING" eventName="イベント名" eventId={イベントID}
  *   onClose={閉じる処理} onConfirm={成功時の処理} />
  */
-export default function DialogComponent({ type, eventStatus, eventName, eventId, onClose, onConfirm }: Props) {
+export default function DialogComponent({ type, eventStatus, eventName, eventId, onClose, onConfirm, onSelectState }: Props) {
   const [password, setPassword] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
@@ -152,12 +162,12 @@ export default function DialogComponent({ type, eventStatus, eventName, eventId,
 
   return (
     <DialogBaseComponent
-      width="287px"
-      // 下部にボタンがあるダイアログ (開始・終了・削除) は、中身に合わせた高さにする
-      height={confirm ? 'auto' : '233px'}
+      // 混雑状況・スタッフ人数は 256px、イベントの開始・終了・削除は 287px
+      width={type === 'congestion' || type === 'staff' ? '256px' : '287px'}
+      height="auto"
       onClose={handleClose}
     >
-      <div className={styles.content}>{CONTENTS[type]({ eventStatus, eventName, onPasswordChange: setPassword })}</div>
+      <div className={styles.content}>{CONTENTS[type]({ eventStatus, eventName, onPasswordChange: setPassword, onSelectState })}</div>
       {errorMessage && <p className={styles.error} role="alert">{errorMessage}</p>}
       {confirm && (
         <div className={styles.actions}>
