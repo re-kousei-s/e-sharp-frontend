@@ -1,0 +1,16 @@
+.heading {
+  /* 横幅は内容に合わせる (収まらない場合は、親の幅までで折り返す) */
+  width: fit-content;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* 文字色: タイトルカラー */
+.title {
+  color: var(--color-title);
+}
+
+/* 文字色: 白 */
+.white {
+  color: #FFF;
+}

@@ -1,0 +1,26 @@
+/* 横並び・上下中央・左寄せ */
+.state {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  width: 182px;
+  height: 53px;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  /* 内側の枠線は inset の影で描く (寸法や中身の位置に影響しない) */
+  box-shadow: inset 0 0 0 1px var(--state-color);
+  /* 色の値は congestionStates.ts で定義 */
+  background-color: var(--state-background);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.text {
+  color: var(--color-title);
+  font-size: 14px;
+  font-weight: 500;
+}

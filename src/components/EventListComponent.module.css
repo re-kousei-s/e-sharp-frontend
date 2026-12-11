@@ -1,0 +1,43 @@
+/* 内部要素は横並び・上下中央揃え */
+.content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  /* アイコン・区切り線・タイトルは左から 8px 間隔で並べる */
+  gap: 8px;
+}
+
+/* 状態ボタンは右端に配置する */
+.content > button {
+  margin-left: auto;
+}
+
+/* タイトル (TitleComponent の <p>) は 1 行で表示し、収まらない分は「…」で省略する */
+.content > p {
+  /* 上下余白を打ち消し、カードの固定高さに収める */
+  margin: 0;
+  /* 長いタイトルでもボタンを押し出さず、幅を縮められるようにする */
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* アイコンとタイトルの区切り線 */
+.divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 44px;
+  /* コンポーネントの文字色と同じ色 */
+  background-color: currentColor;
+}
+
+/* 開催中の文字色 */
+.inProgress {
+  color: #FFF;
+}
+
+/* 開催中以外の文字色 */
+.notInProgress {
+  color: var(--color-sub);
+}

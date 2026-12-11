@@ -1,0 +1,37 @@
+.settingOption {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 313px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+.settingActions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.settingText {
+    font-weight: 500;
+    font-size: 15px;
+    margin: 0;
+}
+
+.permission {
+    font-weight: 500;
+    font-size: 15px;
+    color: #A5A5A5;
+    padding: 4px 0;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.expand {
+    fill: #A5A5A5;
+}

@@ -1,0 +1,43 @@
+.rentalHistoryList {
+    width: 319px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.rentalHistory {
+    width: calc(100% - 24px);
+    font-size: 15px;
+    font-weight: 500;
+    display: grid;
+    grid-template-columns: 120px 90px 1fr;
+    justify-content: center;
+    align-items: center;
+}
+
+.rentalHistory p {
+    margin: 0;
+    padding: 12px 0;
+}
+
+.active {
+    color: #D80000;
+}
+
+.returned {
+    color: #6D6D6D;
+
+}
+
+.border {
+    width: 319px;
+    height: 1px;
+    background-color: var(--color-text);
+}
+
+.firstReturnedBorder {
+    height: 1px;
+    background-color: #C4D4FF;
+}

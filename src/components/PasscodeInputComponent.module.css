@@ -1,0 +1,21 @@
+.passcode {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 8px;
+}
+
+.digit {
+  box-sizing: border-box;
+  width: 44px;
+  height: 36px;
+  padding: 0;
+  /* 枠線は、指定した大きさの内側に含まれる */
+  border: 1px solid #D5D5D5;
+  border-radius: 6px;
+  background-color: #EFEFF0;
+  color: var(--color-title);
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+}
