@@ -2,6 +2,15 @@
 # 使い方: `task up` で リバースプロキシ(nginx) + Vite 開発サーバーが起動します
 version: '3'
 
+# サブモジュール docs/ (e-sharp-docs) の Taskfile を docs: 名前空間で取り込む
+#   例: task docs:openapi:lint
+# サブモジュール未取得でもエラーにならないよう optional にしている
+includes:
+  docs:
+    taskfile: ./docs/Taskfile.yml
+    dir: ./docs
+    optional: true
+
 tasks:
   default:
     desc: タスク一覧を表示
@@ -55,6 +64,40 @@ tasks:
     desc: ESLint でコードをチェック (CI と同じ内容)
     cmds:
       - docker compose exec app npm run lint
+
+  # ---- API モック & ドキュメント (サブモジュール docs/ = e-sharp-docs) ----
+
+  docs:init:
+    desc: サブモジュール docs/ を取得し、ポート設定 (docs/compose/.env) を用意
+    cmds:
+      - git submodule update --init docs
+      # .env は e-sharp-docs 側で .gitignore 済み。既にあれば上書きしない
+      - test -f docs/compose/.env || cp docs/compose/.env.example docs/compose/.env
+
+  docs:update:
+    desc: サブモジュール docs/ を e-sharp-docs の最新 (main) に更新
+    cmds:
+      - git submodule update --remote docs
+      - echo "更新しました。反映するには docs の変更をコミットしてください (git add docs)"
+
+  mock:up:
+    desc: OpenAPI をバンドルしてモック(http://localhost:4010) とドキュメント(http://localhost:8080) を起動
+    cmds:
+      - task: docs:init
+      # include はパース時に解決されるため、初回取得直後でも動くよう別プロセスで呼ぶ
+      - task docs:openapi:up
+      - echo "モック → http://localhost:4010 / ドキュメント → http://localhost:8080 (ポートは docs/compose/.env で変更可)"
+
+  mock:down:
+    desc: モックとドキュメントを停止
+    cmds:
+      - task docs:openapi:down
+
+  mock:reset:
+    desc: バンドル結果を消してモックとドキュメントを起動し直す (OpenAPI の変更を反映)
+    cmds:
+      - task docs:openapi:rm-dist
+      - task: mock:up
 
   # ---- 本番(リリース)用: compose-prod.yaml ----
 
