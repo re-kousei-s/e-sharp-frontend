@@ -2,6 +2,7 @@ import { useState, type KeyboardEvent } from 'react'
 import { useLocation } from 'react-router'
 import { image } from '../assets/icons'
 import ButtonBaseComponent from '../components/ButtonBaseComponent'
+import DialogComponent from '../components/DialogComponent'
 import type { CongestionState } from '../components/congestionStates'
 import FloorInfoComponent from '../components/FloorInfoComponent'
 import FooterComponent from '../components/FooterComponent'
@@ -70,6 +71,20 @@ export default function DashboardPage() {
   const location = useLocation()
   const [eventName, setEventName] = useState<string>(location.state?.eventName ?? 'ダッシュボード')
   const [isEditing, setIsEditing] = useState(false)
+  const [floors, setFloors] = useState(FLOORS)
+  // 混雑状況変更ダイアログの対象フロア (null の間はダイアログを閉じている)
+  const [stateDialogFloorId, setStateDialogFloorId] = useState<string | null>(null)
+
+  // TODO: 仕様には混雑区分を直接変える API がないため、画面の表示だけを変える
+  const changeFloorState = (state: CongestionState) => {
+    const level = (Object.keys(CONGESTION_BY_LEVEL) as FloorStatus['level'][])
+      .find((key) => CONGESTION_BY_LEVEL[key] === state)
+    if (!level) return
+    setFloors((current) => current.map((floor) => (
+      floor.floorId === stateDialogFloorId ? { ...floor, level } : floor
+    )))
+    setStateDialogFloorId(null)
+  }
 
   // Enter で確定、Escape で取り消し (欄外タップは onBlur で取り消し)
   const handleNameKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -131,7 +146,7 @@ export default function DashboardPage() {
     <div className={styles.content}>
       {/* フロアごとの状況 */}
       <div className={styles.floors}>
-        {FLOORS.map((floor) => (
+        {floors.map((floor) => (
           <FloorInfoComponent
             key={floor.floorId}
             floorName={floor.name}
@@ -142,8 +157,8 @@ export default function DashboardPage() {
               name: device.name,
               battery: device.batteryLevel,
             }))}
+            onChangeState={() => { setStateDialogFloorId(floor.floorId) }}
             // TODO: 変更ダイアログの実装時に修正
-            onChangeState={() => { alert('混雑状況の変更ダイアログ展開') }}
             onChangeStaff={() => { alert('スタッフ人数の変更ダイアログ展開') }}
           />
         ))}
@@ -192,5 +207,14 @@ export default function DashboardPage() {
     </div>
 
     <FooterComponent />
+
+    {/* 混雑状況変更ダイアログ */}
+    {stateDialogFloorId && (
+      <DialogComponent
+        type="congestion"
+        onClose={() => { setStateDialogFloorId(null) }}
+        onSelectState={changeFloorState}
+      />
+    )}
   </>
 }
