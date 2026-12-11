@@ -47,6 +47,14 @@
   color: #B96666;
 }
 
+/* 実行に失敗したときのメッセージ */
+.error {
+  margin: 0 16px 8px;
+  color: #B96666;
+  font-size: 12px;
+  text-align: center;
+}
+
 /* 下部のボタン (ダイアログの下端から 12px) */
 .actions {
   display: flex;
