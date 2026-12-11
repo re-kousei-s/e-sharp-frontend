@@ -43,7 +43,12 @@ OpenAPI から Prism のモックサーバと Scalar のドキュメントを起
 task mock:up    # 初回はサブモジュールの取得も自動で行う
 ```
 
-- モック: http://localhost:4010 (パスに `/v1` は付けない。認証が要る API は `Authorization: Bearer <何でもよい>`)
+- モック: https://localhost:5173/api/ (開発環境の nginx 経由。`/api` を外してモックへ転送)
+  - 例: `https://localhost:5173/api/health` → モックの `/health`
+  - アプリからは同一オリジンの `/api/...` で呼べるので CORS の設定は不要
+  - パスに `/v1` は付けない。認証が要る API は `Authorization: Bearer <何でもよい>`
+  - モック未起動のときは 502 と「`task mock:up` を実行してください」が返ります
+  - モックを直接叩く場合は http://localhost:4010
 - ドキュメント: http://localhost:8080
 - ポートは `docs/compose/.env` で変更できます (初回に `.env.example` から自動作成)
 
@@ -68,7 +73,7 @@ Dockerfile (dev / build / prod のマルチステージ)
 compose.yaml (開発) / compose-prod.yaml (本番) / Taskfile.yml / README.md / QA.md
 .github/ GitHub Actions (CI: リンター / Release: main マージで ghcr に push)
 config/  環境変数ファイル (*.env)。compose.yaml の env_file から読み込まれる
-proxy/   nginx (リバースプロキシ)。開発用/本番用の設定と証明書生成スクリプト
+proxy/   nginx (リバースプロキシ)。開発用/本番用の設定と証明書生成スクリプト。開発用は /api/ を API モックへ転送
 docs/    API 仕様 (サブモジュール: e-sharp-docs)。OpenAPI・モック・ドキュメント
 src/     アプリ本体 (package.json, vite.config.ts, tsconfig.json, *.tsx など)
 ```

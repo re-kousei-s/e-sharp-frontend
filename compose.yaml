@@ -10,6 +10,10 @@ services:
       - ./proxy/nginx.dev.conf:/etc/nginx/conf.d/default.conf:ro
       # 自動生成した自己証明書を永続化。再起動しても同じ証明書を使えます
       - certs:/etc/nginx/certs
+    # /api/ をホストで動く API モック (task mock:up) へ転送するため。
+    # Docker Desktop では不要だが、Linux でも host.docker.internal を使えるようにする
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     depends_on:
       - app
 
