@@ -68,7 +68,8 @@ export default function HomePage() {
           floors: [{ name: '1階' }, { name: '2階' }],
         },
       })
-      setEvents((current) => [...current, created])
+      // 同じ ID があれば置き換える (モックは、作成のたびに同じ ID を返すため)
+      setEvents((current) => [...current.filter((event) => event.id !== created.id), created])
     } catch (error) {
       console.error(error) // 詳しい内容は、コンソールに出す
       setErrorMessage('イベントの作成に失敗しました。時間をおいて、もう一度お試しください。')
