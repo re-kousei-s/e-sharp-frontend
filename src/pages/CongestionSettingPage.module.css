@@ -57,7 +57,126 @@
 }
 
 .tabContent {
-    margin: 0 auto;
+    margin-bottom: 26px;
     width: 359px;   
+    background-color: #fff;
     border: 0.5px solid #C4D4FF;
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.countContent {
+    padding: 16px;
+}
+
+.border {
+    width: 345px;
+    height: 1px;
+    background-color: var(--color-main);
+    margin: 0 auto;
+}
+
+/*今が狙い目！*/
+.recommended {
+    width: 320px;
+    min-height: 71px;
+    height: auto;
+    background-color: #EEF6F0;
+    border-radius: 8px;
+}
+
+/*混み始め*/
+.gettingCrowded {
+    width: 320px;
+    min-height: 71px;
+    height: auto;
+    background-color: #FFF7E8;
+    border-radius: 8px;
+}
+
+/*今は避けよう*/
+.avoidNow {
+    width: 320px;
+    min-height: 35px;
+    height: auto;
+    background-color: #FBEFEF;
+    border-radius: 8px;
+}
+
+.avoidNowHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+}
+
+.definitionButtonContainer {
+    display: flex;
+    justify-content: flex-end; 
+}
+
+.definitionButton {
+    width: 99px;
+    min-height: 20px;
+    height: auto;
+    background-color: var(--color-background);
+    border-radius: 10px;
+    border: 0.5px solid #B96666;
+    color: #B96666;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* タブ内共通スタイル*/
+.congestionLabel {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-title);
+    white-space: nowrap;
+}
+
+.countInputContainer {
+    display: flex;
+    align-items: center;
+}
+
+.guidText {
+    font-size: 10px;
+    font-weight: 500;
+    color: #A5A5A5;
+    margin: 13px 0 3px 0;
+}
+
+.numberInput {
+    width: 38px;
+    height: 27px;
+    border-radius: 8px;
+    border: 1px solid #D9D9D9;
+    margin: 10px 7px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.NowHeader {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 15px 0;
+}
+
+.NowTitle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nextButton {
+    margin-top: auto;
+    padding: 120px 0;
+    display: flex;
+    justify-content: center;
 }
