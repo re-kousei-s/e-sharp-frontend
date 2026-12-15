@@ -166,6 +166,26 @@ task up
 
 ---
 
+## Q. `task restart` のあとに `task mock:up` は必要?
+
+**不要です。** API モック (Prism) とドキュメントは、フロントとは別の compose (`docs/compose`) で動いています。
+`task up` / `task down` / `task restart` が作り直すのは、フロント (proxy と app) だけです。
+
+開発用の nginx は、リクエストのたびに `host.docker.internal:4010` (モック) へ転送します。
+そのため、フロントを再起動しても、起動中のモックへ自動で繋がります。
+
+`task mock:up` が必要になるのは、次のときです。
+
+| 状況 | やること |
+| --- | --- |
+| PC や Docker Desktop を再起動した (モックのコンテナは自動では立ち上がりません) | `task mock:up` |
+| `task mock:down` で止めた | `task mock:up` |
+| `docs/` サブモジュールの OpenAPI を更新した | `task mock:reset` (バンドルを作り直して起動し直す) |
+
+モックが止まっているときは、`/api/v1/` が 502 と「API モックが起動していません。`task mock:up` を実行してください。」を返します。
+
+---
+
 ## Q. 本番(リリース)用の構成はどうなっている?
 
 [Dockerfile](Dockerfile) がマルチステージで、3 つのステージがあります。
