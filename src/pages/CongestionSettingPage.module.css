@@ -5,6 +5,10 @@
     flex-direction: column;
 }
 
+.pageGuidText {
+    margin-bottom: 16px;
+}
+
 .floorCard {
     display: flex;
     justify-content: center;
@@ -69,6 +73,12 @@
 
 .countContent {
     padding: 16px;
+}
+
+.percentageContent {
+    padding: 0 16px 16px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .border {
@@ -179,4 +189,26 @@
     padding: 120px 0;
     display: flex;
     justify-content: center;
+}
+
+.maxCapacityContent {
+    margin: 16px 0;
+}
+
+.maxCapacityGuidText {
+    font-size: 10px;
+    font-weight: 500;
+    color: #A5A5A5;
+    margin: 3px 0 6px 0;
+}
+
+.maxCapacityInput {
+    width: 320px;
+    height: 30px;
+    border-radius: 10px;
+    border: 1px solid #D9D9D9;
+    box-sizing: border-box;
+    text-align: left;
+    font-size: 14px;
+    padding-left: 12px;
 }
