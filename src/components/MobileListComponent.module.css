@@ -38,3 +38,7 @@
     height: 1px;
     background-color: var(--color-text);
 }
+
+.lowBattery {
+    color: #D80000;
+}

@@ -1,7 +1,6 @@
 
 .listBase {
     width: 359px;
-    height: 463px;
     border: 0.5px solid #C4D4FF;
     border-radius: 10px;
     background-color: #FFF;
@@ -29,6 +28,10 @@
 .listHeader p {
     margin: 0;
     padding-bottom: 6px;
+}
+
+.listHeader p:first-child {
+    transform: translateX(24px);
 }
 
 .border {
