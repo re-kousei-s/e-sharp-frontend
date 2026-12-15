@@ -1,7 +1,8 @@
 import { useState, type KeyboardEvent } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation, useParams } from 'react-router'
 import { image } from '../assets/icons'
 import ButtonBaseComponent from '../components/ButtonBaseComponent'
+import DialogComponent from '../components/DialogComponent'
 import type { CongestionState } from '../components/congestionStates'
 import FloorInfoComponent from '../components/FloorInfoComponent'
 import FooterComponent from '../components/FooterComponent'
@@ -68,8 +69,24 @@ export default function DashboardPage() {
   // ホームでカードを押したときに渡されたイベント名 (直接 URL を開いた場合などは渡されない)
   // TODO: API 連携後は、URL の eventId から GET /events/{eventId} で取得する
   const location = useLocation()
+  const { eventId } = useParams()
   const [eventName, setEventName] = useState<string>(location.state?.eventName ?? 'ダッシュボード')
   const [isEditing, setIsEditing] = useState(false)
+  const [floors, setFloors] = useState(FLOORS)
+  // 混雑状況変更ダイアログの対象フロア (null の間はダイアログを閉じている)
+  const [stateDialogFloorId, setStateDialogFloorId] = useState<string | null>(null)
+
+  // ダイアログで混雑状況の変更 API が成功したあと、画面の表示を選んだ状況に変える
+  // TODO: API 連携後は、ダッシュボードの再取得に置き換える
+  const changeFloorState = (state: CongestionState) => {
+    const level = (Object.keys(CONGESTION_BY_LEVEL) as FloorStatus['level'][])
+      .find((key) => CONGESTION_BY_LEVEL[key] === state)
+    if (!level) return
+    setFloors((current) => current.map((floor) => (
+      floor.floorId === stateDialogFloorId ? { ...floor, level } : floor
+    )))
+    setStateDialogFloorId(null)
+  }
 
   // Enter で確定、Escape で取り消し (欄外タップは onBlur で取り消し)
   const handleNameKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -131,7 +148,7 @@ export default function DashboardPage() {
     <div className={styles.content}>
       {/* フロアごとの状況 */}
       <div className={styles.floors}>
-        {FLOORS.map((floor) => (
+        {floors.map((floor) => (
           <FloorInfoComponent
             key={floor.floorId}
             floorName={floor.name}
@@ -142,8 +159,8 @@ export default function DashboardPage() {
               name: device.name,
               battery: device.batteryLevel,
             }))}
+            onChangeState={() => { setStateDialogFloorId(floor.floorId) }}
             // TODO: 変更ダイアログの実装時に修正
-            onChangeState={() => { alert('混雑状況の変更ダイアログ展開') }}
             onChangeStaff={() => { alert('スタッフ人数の変更ダイアログ展開') }}
           />
         ))}
@@ -192,5 +209,16 @@ export default function DashboardPage() {
     </div>
 
     <FooterComponent />
+
+    {/* 混雑状況変更ダイアログ */}
+    {stateDialogFloorId && (
+      <DialogComponent
+        type="congestion"
+        eventId={eventId}
+        floorId={stateDialogFloorId}
+        onClose={() => { setStateDialogFloorId(null) }}
+        onSelectState={changeFloorState}
+      />
+    )}
   </>
 }

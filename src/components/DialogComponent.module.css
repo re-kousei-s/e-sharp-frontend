@@ -47,6 +47,17 @@
   color: #B96666;
 }
 
+/* 混雑状況の選択肢 (縦並び) */
+.stateList {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  /* ダイアログ全体の余白 (上 24px・下 16px) と合わせて、上は 32px・下は 24px */
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
 /* 実行に失敗したときのメッセージ */
 .error {
   margin: 0 16px 8px;
