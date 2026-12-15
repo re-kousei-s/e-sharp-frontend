@@ -61,7 +61,6 @@
 }
 
 .tabContent {
-    margin-bottom: 26px;
     width: 359px;   
     background-color: #fff;
     border: 0.5px solid #C4D4FF;
@@ -76,10 +75,10 @@
 }
 
 .border {
+    margin: 26px auto;
     width: 345px;
     height: 1px;
     background-color: var(--color-main);
-    margin: 0 auto;
 }
 
 /* 混雑状況 */
@@ -114,7 +113,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 15px;
+    padding: 10px 15px ;
+}
+
+/* 今は避けようの2行目の余白調整 */
+.avoidNow .NowHeader {
+    padding-top: 0;
+    padding-bottom: 5px;
+}
+
+.avoidNow .numberInput {
+    margin-top: 0;
 }
 
 /*混雑定義ボタン*/
