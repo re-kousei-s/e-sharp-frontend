@@ -1,10 +1,13 @@
 import { useState, type ReactNode } from 'react'
+import { image } from '../assets/icons'
 import { ApiError, apiFetch } from '../lib/api'
 import { changeCongestion, CongestionError } from '../lib/congestion'
+import { changeStaffCount } from '../lib/staff'
 import ButtonBaseComponent from './ButtonBaseComponent'
 import CongestionStateComponent from './CongestionStateComponent'
 import { CONGESTION_STATES, type CongestionState } from './congestionStates'
 import DialogBaseComponent from './DialogBaseComponent'
+import IconComponent from './IconComponent'
 import type { EventStatus } from './eventStatuses'
 import PasscodeInputComponent from './PasscodeInputComponent'
 import styles from './DialogComponent.module.css'
@@ -15,7 +18,13 @@ type ContentProps = {
   eventName?: string
   onPasswordChange: (password: string) => void
   onSelectState?: (state: CongestionState) => void
+  staffCount: number
+  onStaffCountChange: (staffCount: number) => void
 }
+
+// スタッフ人数の下限・上限
+const STAFF_MIN = 0
+const STAFF_MAX = 99
 
 // イベント名の表示欄 (長い名前は末尾を省略する)
 const eventNameBox = (eventName?: string) => (
@@ -56,8 +65,32 @@ const CONTENTS = {
     </div>
   ),
   // スタッフ人数変更
-  staff: () => <>
-    <p className={styles.heading}>スタッフ人数の変更</p>
+  // スタッフ人数変更: 「−」「+」で 1 人ずつ増減する (0〜99 人)
+  staff: ({ staffCount, onStaffCountChange }) => <>
+    <p className={styles.heading}>スタッフ人数修正</p>
+    <div className={styles.staffCounter}>
+      <button
+        type="button"
+        className={`${styles.staffButton} ${styles.staffDec}`}
+        aria-label="減らす"
+        disabled={staffCount <= STAFF_MIN}
+        onClick={() => { onStaffCountChange(staffCount - 1) }}
+      >
+        <IconComponent src={image.remove} color="gray" size={20} />
+      </button>
+      <p className={styles.staffValue} aria-live="polite">
+        {staffCount}<span className={styles.staffUnit}>人</span>
+      </p>
+      <button
+        type="button"
+        className={`${styles.staffButton} ${styles.staffInc}`}
+        aria-label="増やす"
+        disabled={staffCount >= STAFF_MAX}
+        onClick={() => { onStaffCountChange(staffCount + 1) }}
+      >
+        <IconComponent src={image.add} color="gray" size={20} />
+      </button>
+    </div>
   </>,
 
   // ---- レンタル画面 ----
@@ -72,6 +105,7 @@ const confirmButton = (type: DialogType, eventStatus?: EventStatus) => {
   if (type === 'eventState') {
     return { label: eventStatus === 'ONGOING' ? 'イベント終了' : 'イベント開始', color: 'default' } as const
   }
+  if (type === 'staff') return { label: '確定', color: 'default' } as const
   return null
 }
 
@@ -99,7 +133,11 @@ type Props = {
   eventName?: string
   /** 対象イベントの ID。`eventState` / `eventDelete` の API 呼び出しに使う */
   eventId?: string
-  /** 対象フロアの ID。`congestion` の API 呼び出しに使う */
+  /** 現在のスタッフ人数。`staff` のカウンターの初期値 (省略時は 0) */
+  staffCount?: number
+  /** `staff` で変更の API が成功したときの処理。確定した人数を受け取る */
+  onStaffChange?: (staffCount: number) => void
+  /** 対象フロアの ID。`congestion` / `staff` の API 呼び出しに使う */
   floorId?: string
   /** 閉じるボタン・キャンセルボタンを押したときの処理 */
   onClose: () => void
@@ -118,6 +156,8 @@ type Props = {
  * - eventName?: string
  * - eventId?: string
  * - floorId?: string
+ * - staffCount?: number
+ * - onStaffChange?: (staffCount: number) => void
  * - onClose: () => void
  * - onConfirm?: (eventId: string) => void
  * - onSelectState?: (state: CongestionState) => void
@@ -126,8 +166,9 @@ type Props = {
  * <DialogComponent type="eventState" eventStatus="ONGOING" eventName="イベント名" eventId={イベントID}
  *   onClose={閉じる処理} onConfirm={成功時の処理} />
  */
-export default function DialogComponent({ type, eventStatus, eventName, eventId, floorId, onClose, onConfirm, onSelectState }: Props) {
+export default function DialogComponent({ type, eventStatus, eventName, eventId, floorId, staffCount = 0, onStaffChange, onClose, onConfirm, onSelectState }: Props) {
   const [password, setPassword] = useState('')
+  const [newStaffCount, setNewStaffCount] = useState(staffCount)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
   const confirm = confirmButton(type, eventStatus)
@@ -141,6 +182,10 @@ export default function DialogComponent({ type, eventStatus, eventName, eventId,
 
   // 開始 API はパスワードを受け取らないため、入力値は送らない
   const handleConfirm = async () => {
+    if (type === 'staff') {
+      await handleStaffConfirm()
+      return
+    }
     if (!eventId) return
     const request = apiRequest(type, eventId, eventStatus)
     if (!request) {
@@ -159,6 +204,25 @@ export default function DialogComponent({ type, eventStatus, eventName, eventId,
           ? `このイベントは${request.action}できない状態です。`
           : `イベントの${request.action}に失敗しました。時間をおいて、もう一度お試しください。`,
       )
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  // スタッフ人数の確定ボタン: API で変更し、成功したら確定した人数を渡す
+  const handleStaffConfirm = async () => {
+    if (!floorId) {
+      setErrorMessage('対象のフロアが分かりません。')
+      return
+    }
+    setIsSubmitting(true)
+    setErrorMessage('')
+    try {
+      await changeStaffCount(floorId, newStaffCount)
+      onStaffChange?.(newStaffCount)
+    } catch (error) {
+      console.error(error)
+      setErrorMessage('スタッフ人数の変更に失敗しました。時間をおいて、もう一度お試しください。')
     } finally {
       setIsSubmitting(false)
     }
@@ -195,12 +259,15 @@ export default function DialogComponent({ type, eventStatus, eventName, eventId,
       height="auto"
       onClose={handleClose}
     >
-      <div className={styles.content}>{CONTENTS[type]({ eventStatus, eventName, onPasswordChange: setPassword, onSelectState: (state) => { void handleSelectState(state) } })}</div>
+      <div className={styles.content}>{CONTENTS[type]({ eventStatus, eventName, onPasswordChange: setPassword, onSelectState: (state) => { void handleSelectState(state) }, staffCount: newStaffCount, onStaffCountChange: setNewStaffCount })}</div>
       {errorMessage && <p className={styles.error} role="alert">{errorMessage}</p>}
       {confirm && (
-        <div className={styles.actions}>
-          <ButtonBaseComponent type="cancel" isDialog disabled={isSubmitting} onClick={handleClose}>キャンセル</ButtonBaseComponent>
-          <ButtonBaseComponent type={confirm.color} isDialog disabled={isPasswordIncomplete || isSubmitting} onClick={() => { void handleConfirm() }}>
+        <div className={type === 'staff' ? `${styles.actions} ${styles.actionsStaff}` : styles.actions}>
+          {/* スタッフ人数は、確定ボタンだけ (閉じるボタンで取り消せる) */}
+          {type !== 'staff' && (
+            <ButtonBaseComponent type="cancel" isDialog disabled={isSubmitting} onClick={handleClose}>キャンセル</ButtonBaseComponent>
+          )}
+          <ButtonBaseComponent type={confirm.color} isDialog height={type === 'staff' ? 35 : undefined} disabled={isPasswordIncomplete || isSubmitting} onClick={() => { void handleConfirm() }}>
             {confirm.label}
           </ButtonBaseComponent>
         </div>
