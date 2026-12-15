@@ -58,6 +58,58 @@
   margin-bottom: 8px;
 }
 
+/* スタッフ人数 (「−」・人数・「+」を横並び。上下の余白は混雑状況と同じ) */
+.staffCounter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+
+.staffButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.staffButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.staffDec {
+  background-color: #EFEFF0;
+}
+
+.staffInc {
+  background-color: #EAF3FF;
+}
+
+/* 人数 (桁数が変わっても、ボタンの位置が動かないように幅を固定) */
+.staffValue {
+  width: 76px;
+  margin: 0;
+  color: #000;
+  font-size: 48px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.staffUnit {
+  margin-left: 2px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
 /* 実行に失敗したときのメッセージ */
 .error {
   margin: 0 16px 8px;
@@ -72,4 +124,9 @@
   justify-content: center;
   gap: 24px;
   padding-bottom: 12px;
+}
+
+/* スタッフ人数の確定ボタン (下の余白は混雑状況と同じ 24px) */
+.actionsStaff {
+  padding-bottom: 24px;
 }

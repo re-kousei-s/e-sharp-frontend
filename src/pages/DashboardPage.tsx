@@ -75,6 +75,18 @@ export default function DashboardPage() {
   const [floors, setFloors] = useState(FLOORS)
   // 混雑状況変更ダイアログの対象フロア (null の間はダイアログを閉じている)
   const [stateDialogFloorId, setStateDialogFloorId] = useState<string | null>(null)
+  // スタッフ人数変更ダイアログの対象フロア (null の間はダイアログを閉じている)
+  const [staffDialogFloorId, setStaffDialogFloorId] = useState<string | null>(null)
+  const staffDialogFloor = floors.find((floor) => floor.floorId === staffDialogFloorId)
+
+  // ダイアログでスタッフ人数の変更 API が成功したあと、画面の表示を確定した人数に変える
+  // TODO: API 連携後は、ダッシュボードの再取得に置き換える
+  const changeFloorStaff = (staffCount: number) => {
+    setFloors((current) => current.map((floor) => (
+      floor.floorId === staffDialogFloorId ? { ...floor, staffCount } : floor
+    )))
+    setStaffDialogFloorId(null)
+  }
 
   // ダイアログで混雑状況の変更 API が成功したあと、画面の表示を選んだ状況に変える
   // TODO: API 連携後は、ダッシュボードの再取得に置き換える
@@ -160,8 +172,7 @@ export default function DashboardPage() {
               battery: device.batteryLevel,
             }))}
             onChangeState={() => { setStateDialogFloorId(floor.floorId) }}
-            // TODO: 変更ダイアログの実装時に修正
-            onChangeStaff={() => { alert('スタッフ人数の変更ダイアログ展開') }}
+            onChangeStaff={() => { setStaffDialogFloorId(floor.floorId) }}
           />
         ))}
       </div>
@@ -218,6 +229,17 @@ export default function DashboardPage() {
         floorId={stateDialogFloorId}
         onClose={() => { setStateDialogFloorId(null) }}
         onSelectState={changeFloorState}
+      />
+    )}
+
+    {/* スタッフ人数変更ダイアログ */}
+    {staffDialogFloor && (
+      <DialogComponent
+        type="staff"
+        floorId={staffDialogFloor.floorId}
+        staffCount={staffDialogFloor.staffCount}
+        onClose={() => { setStaffDialogFloorId(null) }}
+        onStaffChange={changeFloorStaff}
       />
     )}
   </>
