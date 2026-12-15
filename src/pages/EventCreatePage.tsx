@@ -6,8 +6,7 @@ import TitleComponent from "../components/TitleComponent";
 import ButtonBaseComponent from "../components/ButtonBaseComponent";
 import IconComponent from "../components/IconComponent";
 import styles from "../styles/EventCreatePage.module.css";
-import FooterMenuComponent from "../components/FooterMenuComponent";
-import FooterMenuItemComponent from "../components/FooterMenuItemComponent";
+import FooterComponent from "../components/FooterComponent";
 
 export default function EventCreatePage() {
   const [eventName, setEventName] = useState("");
@@ -87,15 +86,7 @@ export default function EventCreatePage() {
             </ButtonBaseComponent>
           </div>
 
-          <FooterMenuComponent>
-            <FooterMenuItemComponent src={image.rental} label="レンタル" />
-            <FooterMenuItemComponent
-              src={image.event}
-              label="イベント"
-              selected
-            />
-            <FooterMenuItemComponent src={image.mobile} label="端末一覧" />
-          </FooterMenuComponent>
+          <FooterComponent />
         </div>
       </div>
     </>
