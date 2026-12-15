@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { ApiError, apiFetch } from '../lib/api'
+import { changeCongestion, CongestionError } from '../lib/congestion'
 import ButtonBaseComponent from './ButtonBaseComponent'
 import CongestionStateComponent from './CongestionStateComponent'
 import { CONGESTION_STATES, type CongestionState } from './congestionStates'
@@ -98,11 +99,13 @@ type Props = {
   eventName?: string
   /** 対象イベントの ID。`eventState` / `eventDelete` の API 呼び出しに使う */
   eventId?: string
+  /** 対象フロアの ID。`congestion` の API 呼び出しに使う */
+  floorId?: string
   /** 閉じるボタン・キャンセルボタンを押したときの処理 */
   onClose: () => void
   /** 実行ボタンで呼んだ API が成功したときの処理。対象イベントの ID を受け取る */
   onConfirm?: (eventId: string) => void
-  /** `congestion` で混雑状況を押したときの処理。選んだ状況を受け取る */
+  /** `congestion` で変更の API が成功したときの処理。選んだ状況を受け取る */
   onSelectState?: (state: CongestionState) => void
 }
 
@@ -114,6 +117,7 @@ type Props = {
  * - eventStatus?: EventStatus
  * - eventName?: string
  * - eventId?: string
+ * - floorId?: string
  * - onClose: () => void
  * - onConfirm?: (eventId: string) => void
  * - onSelectState?: (state: CongestionState) => void
@@ -122,7 +126,7 @@ type Props = {
  * <DialogComponent type="eventState" eventStatus="ONGOING" eventName="イベント名" eventId={イベントID}
  *   onClose={閉じる処理} onConfirm={成功時の処理} />
  */
-export default function DialogComponent({ type, eventStatus, eventName, eventId, onClose, onConfirm, onSelectState }: Props) {
+export default function DialogComponent({ type, eventStatus, eventName, eventId, floorId, onClose, onConfirm, onSelectState }: Props) {
   const [password, setPassword] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
@@ -160,6 +164,30 @@ export default function DialogComponent({ type, eventStatus, eventName, eventId,
     }
   }
 
+  // 混雑状況のボタン: API で変更し、成功したら選んだ状況を渡す
+  const handleSelectState = async (state: CongestionState) => {
+    if (isSubmitting) return
+    if (!eventId || !floorId) {
+      setErrorMessage('対象のフロアが分かりません。')
+      return
+    }
+    setIsSubmitting(true)
+    setErrorMessage('')
+    try {
+      await changeCongestion(eventId, floorId, state)
+      onSelectState?.(state)
+    } catch (error) {
+      console.error(error)
+      setErrorMessage(
+        error instanceof CongestionError
+          ? error.message
+          : '混雑状況の変更に失敗しました。時間をおいて、もう一度お試しください。',
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   return (
     <DialogBaseComponent
       // 混雑状況・スタッフ人数は 256px、イベントの開始・終了・削除は 287px
@@ -167,7 +195,7 @@ export default function DialogComponent({ type, eventStatus, eventName, eventId,
       height="auto"
       onClose={handleClose}
     >
-      <div className={styles.content}>{CONTENTS[type]({ eventStatus, eventName, onPasswordChange: setPassword, onSelectState })}</div>
+      <div className={styles.content}>{CONTENTS[type]({ eventStatus, eventName, onPasswordChange: setPassword, onSelectState: (state) => { void handleSelectState(state) } })}</div>
       {errorMessage && <p className={styles.error} role="alert">{errorMessage}</p>}
       {confirm && (
         <div className={styles.actions}>

@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation, useParams } from 'react-router'
 import { image } from '../assets/icons'
 import ButtonBaseComponent from '../components/ButtonBaseComponent'
 import DialogComponent from '../components/DialogComponent'
@@ -69,13 +69,15 @@ export default function DashboardPage() {
   // ホームでカードを押したときに渡されたイベント名 (直接 URL を開いた場合などは渡されない)
   // TODO: API 連携後は、URL の eventId から GET /events/{eventId} で取得する
   const location = useLocation()
+  const { eventId } = useParams()
   const [eventName, setEventName] = useState<string>(location.state?.eventName ?? 'ダッシュボード')
   const [isEditing, setIsEditing] = useState(false)
   const [floors, setFloors] = useState(FLOORS)
   // 混雑状況変更ダイアログの対象フロア (null の間はダイアログを閉じている)
   const [stateDialogFloorId, setStateDialogFloorId] = useState<string | null>(null)
 
-  // TODO: 仕様には混雑区分を直接変える API がないため、画面の表示だけを変える
+  // ダイアログで混雑状況の変更 API が成功したあと、画面の表示を選んだ状況に変える
+  // TODO: API 連携後は、ダッシュボードの再取得に置き換える
   const changeFloorState = (state: CongestionState) => {
     const level = (Object.keys(CONGESTION_BY_LEVEL) as FloorStatus['level'][])
       .find((key) => CONGESTION_BY_LEVEL[key] === state)
@@ -212,6 +214,8 @@ export default function DashboardPage() {
     {stateDialogFloorId && (
       <DialogComponent
         type="congestion"
+        eventId={eventId}
+        floorId={stateDialogFloorId}
         onClose={() => { setStateDialogFloorId(null) }}
         onSelectState={changeFloorState}
       />
