@@ -11,6 +11,8 @@ import ButtonBaseComponent from "../components/ButtonBaseComponent";
 export default function CongestionSettingPage() {
   const [activeTab, setActiveTab] = useState<"人数" | "割合">("人数");
 
+  const unit = activeTab === "人数" ? "人以下" : "％以下";
+
   return (
     <div className={styles.page}>
       {/*ページタイトル*/}
@@ -47,60 +49,9 @@ export default function CongestionSettingPage() {
 
       {/* タブごとの表示内容 */}
       <div className={styles.tabContent}>
-        {activeTab === "人数" ? (
-          <div className={styles.countContent}>
-            {/*人数で定義するUI*/}
-            <div className={styles.recommended}>
-              <div className={styles.NowHeader}>
-                <div className={styles.NowTitle}>
-                  <IconComponent src={image.circle} color="low" size="small" />
-                  <p className={styles.congestionLabel}>今が狙い目</p>
-                </div>
-                <div className={styles.countInputContainer}>
-                  <p className={styles.congestionLabel}>フロアの人数が</p>
-                  <input type="number" className={styles.numberInput} min="0" />
-                  <p className={styles.congestionLabel}>人以下</p>
-                </div>
-              </div>
-            </div>
-
-            <p className={styles.guidText}>「今が狙い目」の基準を超えた場合</p>
-
-            <div className={styles.gettingCrowded}>
-              <div className={styles.NowHeader}>
-                <div className={styles.NowTitle}>
-                  <IconComponent
-                    src={image.triangle}
-                    color="moderate"
-                    size="small"
-                  />
-                  <p className={styles.congestionLabel}>混み始め</p>
-                </div>
-                <div className={styles.countInputContainer}>
-                  <p className={styles.congestionLabel}>フロアの人数が</p>
-                  <input type="number" className={styles.numberInput} min="0" />
-                  <p className={styles.congestionLabel}>人以下</p>
-                </div>
-              </div>
-            </div>
-
-            <p className={styles.guidText}>「混み始め」の基準を超えた場合</p>
-
-            <div className={styles.avoidNow}>
-              <div className={styles.avoidNowHeader}>
-                <div className={styles.NowTitle}>
-                  <IconComponent src={image.close} color="high" size="small" />
-                  <p className={styles.congestionLabel}>今は避けよう</p>
-                </div>
-                <div className={styles.definitionButtonContainer}>
-                  <button className={styles.definitionButton}>定義する</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className={styles.percentageContent}>
-            {/*割合で定義するUI*/}
+        <div className={styles.countContent}>
+          {/* 割合で定義する場合のみ表示 */}
+          {activeTab === "割合" && (
             <div className={styles.maxCapacityContent}>
               <p className={styles.congestionLabel}>フロアの最大人数</p>
               <p className={styles.maxCapacityGuidText}>
@@ -108,55 +59,56 @@ export default function CongestionSettingPage() {
               </p>
               <input type="number" className={styles.maxCapacityInput} />
             </div>
-            <div className={styles.recommended}>
-              <div className={styles.NowHeader}>
-                <div className={styles.NowTitle}>
-                  <IconComponent src={image.circle} color="low" size="small" />
-                  <p className={styles.congestionLabel}>今が狙い目</p>
-                </div>
-                <div className={styles.countInputContainer}>
-                  <p className={styles.congestionLabel}>フロアの人数が</p>
-                  <input type="number" className={styles.numberInput} min="0" />
-                  <p className={styles.congestionLabel}>％以下</p>
-                </div>
+          )}
+
+          {/*人数で定義するUI*/}
+          <div className={styles.recommended}>
+            <div className={styles.NowHeader}>
+              <div className={styles.NowTitle}>
+                <IconComponent src={image.circle} color="low" size="small" />
+                <p className={styles.congestionLabel}>今が狙い目</p>
               </div>
-            </div>
-
-            <p className={styles.guidText}>「今が狙い目」の基準を超えた場合</p>
-
-            <div className={styles.gettingCrowded}>
-              <div className={styles.NowHeader}>
-                <div className={styles.NowTitle}>
-                  <IconComponent
-                    src={image.triangle}
-                    color="moderate"
-                    size="small"
-                  />
-                  <p className={styles.congestionLabel}>混み始め</p>
-                </div>
-                <div className={styles.countInputContainer}>
-                  <p className={styles.congestionLabel}>フロアの人数が</p>
-                  <input type="number" className={styles.numberInput} min="0" />
-                  <p className={styles.congestionLabel}>％以下</p>
-                </div>
-              </div>
-            </div>
-
-            <p className={styles.guidText}>「混み始め」の基準を超えた場合</p>
-
-            <div className={styles.avoidNow}>
-              <div className={styles.avoidNowHeader}>
-                <div className={styles.NowTitle}>
-                  <IconComponent src={image.close} color="high" size="small" />
-                  <p className={styles.congestionLabel}>今は避けよう</p>
-                </div>
-                <div className={styles.definitionButtonContainer}>
-                  <button className={styles.definitionButton}>定義する</button>
-                </div>
+              <div className={styles.countInputContainer}>
+                <p className={styles.congestionLabel}>フロアの人数が</p>
+                <input type="number" className={styles.numberInput} min="0" />
+                <p className={styles.congestionLabel}>{unit}</p>
               </div>
             </div>
           </div>
-        )}
+
+          <p className={styles.guidText}>「今が狙い目」の基準を超えた場合</p>
+
+          <div className={styles.gettingCrowded}>
+            <div className={styles.NowHeader}>
+              <div className={styles.NowTitle}>
+                <IconComponent
+                  src={image.triangle}
+                  color="moderate"
+                  size="small"
+                />
+                <p className={styles.congestionLabel}>混み始め</p>
+              </div>
+              <div className={styles.countInputContainer}>
+                <p className={styles.congestionLabel}>フロアの人数が</p>
+                <input type="number" className={styles.numberInput} min="0" />
+                <p className={styles.congestionLabel}>{unit}</p>
+              </div>
+            </div>
+          </div>
+
+          <p className={styles.guidText}>「混み始め」の基準を超えた場合</p>
+
+          <div className={styles.avoidNow}>
+            <div className={styles.avoidNowHeader}>
+              <div className={styles.NowTitle}>
+                <IconComponent src={image.close} color="high" size="small" />
+                <p className={styles.congestionLabel}>今は避けよう</p>
+              </div>
+
+              <button className={styles.definitionButton}>定義する</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div className={styles.border} />

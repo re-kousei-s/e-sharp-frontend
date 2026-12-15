@@ -75,12 +75,6 @@
     padding: 16px;
 }
 
-.percentageContent {
-    padding: 0 16px 16px;
-    width: 100%;
-    box-sizing: border-box;
-}
-
 .border {
     width: 345px;
     height: 1px;
@@ -88,6 +82,7 @@
     margin: 0 auto;
 }
 
+/* 混雑状況 */
 /*今が狙い目！*/
 .recommended {
     width: 320px;
@@ -122,11 +117,7 @@
     padding: 10px 15px;
 }
 
-.definitionButtonContainer {
-    display: flex;
-    justify-content: flex-end; 
-}
-
+/*混雑定義ボタン*/
 .definitionButton {
     width: 99px;
     min-height: 20px;
@@ -184,15 +175,9 @@
     gap: 4px;
 }
 
-.nextButton {
-    margin-top: auto;
-    padding: 120px 0;
-    display: flex;
-    justify-content: center;
-}
-
+/*最大人数*/
 .maxCapacityContent {
-    margin: 16px 0;
+    margin-bottom: 16px;
 }
 
 .maxCapacityGuidText {
@@ -211,4 +196,12 @@
     text-align: left;
     font-size: 14px;
     padding-left: 12px;
+}
+
+/*次へボタン*/
+.nextButton {
+    margin-top: auto;
+    padding: 120px 0;
+    display: flex;
+    justify-content: center;
 }
