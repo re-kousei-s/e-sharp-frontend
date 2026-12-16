@@ -28,6 +28,7 @@ import remove from './remove.svg'
 import rental from './rental.svg'
 import settings from './settings.svg'
 import triangle from './triangle.svg'
+import qr from './qr.png'
 
 export const image = {
   account,
@@ -57,4 +58,5 @@ export const image = {
   rental,
   settings,
   triangle,
+  qr,
 } as const

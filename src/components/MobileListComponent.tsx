@@ -15,7 +15,15 @@ export default function MobileListComponent({
     <div className={styles.rentalHistoryList}>
       <div className={styles.rentalHistory}>
         <p>{deviceId}</p>
-        <p className={styles.charging}>{charging}</p>
+        <p
+          className={
+            Number(charging.replace("%", "")) <= 20
+              ? styles.lowBattery
+              : styles.charging
+          }
+        >
+          {charging}
+        </p>
         <p className={styles.linkedSection}>{linkedSection}</p>
         <button className={styles.changeButton}>変更</button>
       </div>

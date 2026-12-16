@@ -1,18 +1,30 @@
 import styles from "./ListBaseComponent.module.css";
 
-export default function ListBaseComponent() {
+type Props = {
+  titles: string[];
+  children: React.ReactNode;
+};
+
+export default function ListBaseComponent({
+  titles,
+  children,
+}: Props) {
   return (
     <>
       <div>
         <div className={styles.listBase}>
           <div className={styles.listTitle}>
-            <div className={styles.listHeader}>
-              <p>端末ID</p>
-              <p>貸出状況</p>
-              <p>返却期限</p>
+            <div
+              className={styles.listHeader}
+            >
+              {titles.map((title, index) => (
+                <p key={index}>{title}</p>
+              ))}
+              <span />
             </div>
             <div className={styles.border} />
           </div>
+          {children}
         </div>
       </div>
     </>

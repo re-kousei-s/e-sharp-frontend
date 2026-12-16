@@ -48,22 +48,23 @@ export default function TestRPage() {
           onClose={() => setIsOpen(false)}
         />
       )}
-      <ListBaseComponent />
-      {rentalHistoryList.map((item, index) => {
-        const isFirstReturned =
-          item.status === "返却済み" &&
-          (index === 0 || rentalHistoryList[index - 1].status !== "返却済み");
+      <ListBaseComponent titles={["端末ID", "貸出状況", "返却期限"]}>
+        {rentalHistoryList.map((item, index) => {
+          const isFirstReturned =
+            item.status === "返却済み" &&
+            (index === 0 || rentalHistoryList[index - 1].status !== "返却済み");
 
-        return (
-          <RentalHistoryComponent
-            key={item.deviceId}
-            deviceId={item.deviceId}
-            status={item.status}
-            returnDate={item.returnDate}
-            isFirstReturned={isFirstReturned}
-          />
-        );
-      })}
+          return (
+            <RentalHistoryComponent
+              key={item.deviceId}
+              deviceId={item.deviceId}
+              status={item.status}
+              returnDate={item.returnDate}
+              isFirstReturned={isFirstReturned}
+            />
+          );
+        })}
+      </ListBaseComponent>
 
       <MobileListComponent
         deviceId="c901d2"
